@@ -134,7 +134,7 @@
 
   /* ---------- seu momento do dia ---------- */
   var MOMENTOS = {
-    manha: { img: "assets/sala-960.webp", selo: "Mini Mundo do Kikico · estreia em breve", titulo: "Histórias do dia a dia",
+    manha: { img: "assets/sala-960.webp", selo: "Mini Mundo do Kikico · já no ar", titulo: "Histórias do dia a dia",
       desc: "Episódios longos com Kikico, Nina e Tião. Dê o play, tome o café ainda quente e volte quando o final chegar.",
       dica: "<b>Dica:</b> sente ao lado nos primeiros minutos e comente o que aparece. Depois, a criança segue sozinha." },
     jantar: { img: "assets/abc-960.webp", selo: "Abecedário das Virtudes · em preparo", titulo: "Uma virtude por vez",
