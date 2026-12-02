@@ -7,10 +7,14 @@
 <title>Kikico na Vila dos Sonhos · Mini Mundo do Kikico</title>
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <noscript><meta http-equiv="refresh" content="0;url=https://www.youtube.com/playlist?list=PLV128Q5Y-ZYE"></noscript>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PHVJ25LKRX"></script>
 <script>
-(function(){var c="",d="https://www.youtube.com/playlist?list=PLV128Q5Y-ZYE";
-try{if(c&&navigator.sendBeacon)navigator.sendBeacon(c+"?d=vila");}catch(e){}
-location.replace(d);})();
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var d="https://www.youtube.com/playlist?list=PLV128Q5Y-ZYE",foi=false;function ir(){if(!foi){foi=true;location.replace(d);}}
+gtag('js',new Date());
+gtag('config','G-PHVJ25LKRX',{campaign_source:'instagram',campaign_medium:'destaque',campaign_name:'vila',transport_type:'beacon'});
+gtag('event','clique_destaque_ig',{destaque:'vila',playlist:'Kikico na Vila dos Sonhos',transport_type:'beacon',event_callback:ir});
+setTimeout(ir,900);})();
 </script>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FAF6EE;color:#2B1D12;
 font-family:"Avenir Next Rounded","Arial Rounded MT Bold",system-ui,sans-serif;text-align:center}
