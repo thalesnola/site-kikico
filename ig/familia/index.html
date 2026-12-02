@@ -13,8 +13,9 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 (function(){var d="https://www.youtube.com/playlist?list=PLeVKONEu3aKI",foi=false;function ir(){if(!foi){foi=true;location.replace(d);}}
 gtag('js',new Date());
 gtag('config','G-PHVJ25LKRX',{campaign_source:'instagram',campaign_medium:'destaque',campaign_name:'familia',transport_type:'beacon'});
-gtag('event','clique_destaque_ig',{destaque:'familia',playlist:'Histórias em Família',transport_type:'beacon',event_callback:ir});
-setTimeout(ir,900);})();
+gtag('event','clique_destaque_ig',{destaque:'familia',playlist:'Histórias em Família',transport_type:'beacon'});
+if(/[?&]teste/.test(location.search))return; // ?teste: conta e não sai da página (para conferir)
+window.addEventListener('load',function(){setTimeout(ir,700);});setTimeout(ir,2500);})();
 </script>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FAF6EE;color:#2B1D12;
 font-family:"Avenir Next Rounded","Arial Rounded MT Bold",system-ui,sans-serif;text-align:center}
