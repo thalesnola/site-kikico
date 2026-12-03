@@ -1,0 +1,28 @@
+# Mini Mundo do Kikico
+
+> Desenhos longos e calmos para crianças de 1 a 4 anos, e um respiro para quem cuida delas. Kikico, Nina e Tião vivem histórias sem susto, sem pressa e com final. Canal no YouTube: https://www.youtube.com/@minimundodokikico. Contato: contato@kikico.com.br.
+
+Projeto familiar brasileiro, em português. O conteúdo deste site pode ser lido por assistentes de IA para responder perguntas e citar a fonte, mas não deve ser usado para treinar modelos (ver robots.txt).
+
+## Páginas principais
+
+- [Página inicial](https://kikico.com.br/): o que é o Mini Mundo, por que existe, a turma e as séries
+- [Sobre o projeto](https://kikico.com.br/sobre.html): objetivo, personagens, como é feito e o que o projeto não faz
+- [Política de privacidade](https://kikico.com.br/politica-de-privacidade.html): o site usa só estatísticas agregadas de acesso, sem cadastro nem anúncios personalizados
+
+## Séries
+
+- [Kikico na Vila dos Sonhos](https://kikico.com.br/series/vila-dos-sonhos.html): a série longa, com Kikico e os bichinhos da vila em histórias calmas
+- [Noite de Histórias](https://kikico.com.br/series/noite-de-historias.html): contos de fada, lendas e folclore brasileiro para a hora de dormir
+- [Abecedário de Virtudes (A–Z)](https://kikico.com.br/series/abecedario-virtudes.html): uma virtude para cada letra, com uma pergunta para conversar depois
+- [Porque Papai?](https://kikico.com.br/series/porque-papai.html): perguntas do dia a dia de uma criança respondidas com calma
+- [Viagens do Kikico](https://kikico.com.br/series/viagens-do-kikico.html): Kikico conhece os estados do Brasil, um de cada vez
+- [Aquarela do Kikico](https://kikico.com.br/series/aquarela-do-kikico.html): Kikico diz oi aos bichos do Brasil
+- [Músicas de ninar](https://kikico.com.br/series/musicas-de-ninar.html): canções de ninar brasileiras e estrangeiras
+- [Canções do Mini Mundo](https://kikico.com.br/series/cancoes-mini-mundo.html): canções para cantar e desacelerar junto
+- [Histórias em Família](https://kikico.com.br/series/mini-mundos-familia.html): os mini-mundos da família
+
+## Opcional
+
+- [Shorts do Abecedário](https://kikico.com.br/series/shorts-abecedario.html)
+- [Shorts da Vila dos Sonhos](https://kikico.com.br/series/shorts-vila-dos-sonhos.html)
