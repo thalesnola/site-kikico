@@ -68,9 +68,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .botao:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--botao-sombra); }
 .botao:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--botao-sombra); }
 .botao-pequeno { padding: 9px 18px; font-size: .95rem; box-shadow: 0 4px 0 var(--botao-sombra); }
+.botao-destaque { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 30px; font-size: 1.12rem; }
 .botao-claro { background: #fff; color: var(--texto-forte); box-shadow: 0 6px 0 #D9CBB5; }
 .botao-claro:hover { box-shadow: 0 4px 0 #D9CBB5; }
 .botoes { display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 520px) { .sala-texto .botoes .botao-destaque { flex: 1 1 100%; } }
 .botoes-centro { justify-content: center; }
 
 /* ---------- som ---------- */
