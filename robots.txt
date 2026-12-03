@@ -1,0 +1,47 @@
+# robots.txt — kikico.com.br (Mini Mundo do Kikico)
+#
+# Política de uso do conteúdo (Content Signals, https://contentsignals.org):
+#   search=yes   -> pode aparecer em resultados de busca (Google, Bing, ChatGPT Search, Perplexity...)
+#   ai-input=yes -> assistentes de IA podem ler as páginas para responder perguntas e citar o site
+#   ai-train=no  -> o conteúdo NÃO deve ser usado para treinar modelos de IA
+#   (Isso é uma declaração de preferência; crawlers bem-comportados respeitam, os demais não.)
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+# Páginas de link-na-bio do Instagram (já marcadas noindex): fora da busca
+Disallow: /ig/
+
+# --- Crawlers usados apenas para TREINO de modelos: bloqueados ---
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+# --- Crawlers de BUSCA e de resposta em tempo real das IAs: liberados ---
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /ig/
+
+Sitemap: https://kikico.com.br/sitemap.xml
