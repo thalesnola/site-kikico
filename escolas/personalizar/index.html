@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personalize sua História ou Cantiga · Mini Mundo do Kikico</title>
+<meta name="description" content="Crie gratuitamente um livro ilustrado ou cantiga brasileira de domínio público personalizada com o nome da sua turma ou criança, pronto para imprimir ou salvar em PDF.">
+<meta name="theme-color" content="#FAF6EE">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PHVJ25LKRX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PHVJ25LKRX');
+</script>
+<style>
+  @font-face { font-family: 'Fredoka'; src: url('/assets/fontes/fredoka.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+  @font-face { font-family: 'Nunito'; src: url('/assets/fontes/nunito.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FAF6EE; color: #2B1D12; font-family: 'Nunito', system-ui, sans-serif; line-height: 1.5; }
+  .painel-controle { max-width: 1080px; margin: 0 auto; padding: 24px 20px 28px; }
+  .topo-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+  .topo-nav a { color: #1E5E7A; font-weight: 800; text-decoration: none; }
+  h1 { font-family: 'Fredoka', sans-serif; font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 8px; }
+  .sub { color: #5C4634; margin-bottom: 18px; }
+  .form-box { background: #FFFDF9; border: 1.5px solid rgba(43,29,18,0.12); border-radius: 20px; padding: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .campo { display: flex; flex-direction: column; gap: 5px; }
+  .campo-largo { grid-column: 1 / -1; }
+  label { font-family: 'Fredoka', sans-serif; font-size: 0.95rem; color: #2B1D12; }
+  input, select, textarea { font-family: 'Nunito', sans-serif; font-size: 0.98rem; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #D9CCB8; background: #FAF6EE; color: #2B1D12; }
+  textarea { resize: vertical; min-height: 62px; }
+  .barra-acoes { grid-column: 1 / -1; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+  button { cursor: pointer; border: none; font-family: 'Fredoka', sans-serif; font-size: 1.05rem; font-weight: 600; padding: 13px 24px; border-radius: 999px; }
+  .btn-imprimir { background: #C84B24; color: #FFFDF9; }
+  .nota-privacidade { font-size: 0.85rem; color: #2D5A27; font-weight: 700; }
+
+  /* Área imprimível */
+  #livro-preview { max-width: 1080px; margin: 0 auto 48px; padding: 0 20px; display: flex; flex-direction: column; gap: 24px; }
+  .folha { background: #FAF6EE; border: 2px dashed rgba(145, 112, 82, 0.45); border-radius: 20px; padding: 28px 32px; min-height: 520px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; box-shadow: 0 10px 24px rgba(43,29,18,0.06); }
+  .folha-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .folha-tag { background: #C84B24; color: #FFFDF9; font-family: 'Fredoka', sans-serif; font-size: 0.88rem; padding: 4px 12px; border-radius: 999px; }
+  .folha-escola { font-weight: 800; color: #2D5A27; font-size: 0.92rem; }
+  .folha-miolo { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; align-items: center; flex: 1; }
+  @media (max-width: 720px) { .folha-miolo { grid-template-columns: 1fr; } }
+  .palco-mini { background: #EFE7D6; border-radius: 18px; padding: 18px; text-align: center; min-height: 280px; display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .palco-mini img { max-height: 230px; max-width: 46%; object-fit: contain; }
+  .texto-area h2 { font-family: 'Fredoka', sans-serif; font-size: 1.9rem; line-height: 1.15; margin-bottom: 10px; color: #2B1D12; }
+  .texto-area p { font-size: 1.22rem; line-height: 1.5; font-weight: 700; color: #3A2B1D; margin-bottom: 10px; }
+  .verso-musica { white-space: pre-line; font-size: 1.25rem; line-height: 1.65; background: #FFFDF9; padding: 16px 20px; border-radius: 14px; border-left: 4px solid #2D5A27; }
+  .dedicatoria { background: #FFF7EE; border-radius: 12px; padding: 12px 16px; font-style: italic; color: #5C4634; border: 1px solid rgba(200,75,36,0.2); }
+  .folha-rodape { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid rgba(43,29,18,0.1); gap: 12px; }
+  .folha-rodape small { color: #756252; font-size: 0.82rem; }
+  .qr-box { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #2B1D12; background: #FFFDF9; padding: 4px 8px; border-radius: 10px; border: 1px solid rgba(43,29,18,0.12); }
+  .qr-box span { text-align: right; font-size: 0.78rem; line-height: 1.2; }
+  .qr-box strong { display: block; color: #1E5E7A; font-family: 'Fredoka', sans-serif; }
+  .qr-box svg { width: 46px; height: 46px; display: block; }
+
+  @page { size: A4 landscape; margin: 10mm; }
+  @media print {
+    body { background: #FAF6EE; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .painel-controle { display: none !important; }
+    #livro-preview { max-width: none; margin: 0; padding: 0; gap: 0; }
+    .folha { box-shadow: none; min-height: 185mm; page-break-after: always; break-after: page; margin: 0; }
+    .folha:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<section class="painel-controle">
+  <div class="topo-nav">
+    <a href="/escolas/">&larr; Voltar para Biblioteca de Escolas</a>
+    <a href="https://kikico.com.br/p/pers-yt" target="_blank" rel="noopener">YouTube @minimundodokikico &rarr;</a>
+  </div>
+  <h1>Personalize sua História ou Cantiga do Kikico</h1>
+  <p class="sub">Preencha os campos abaixo para adaptar uma obra ou cantiga brasileira de domínio público com o nome da sua criança ou turma. Depois clique em <strong>Imprimir / Salvar PDF</strong>.</p>
+
+  <div class="form-box">
+    <div class="campo">
+      <label for="obra">Obra ou Cantiga (Domínio Público)</label>
+      <select id="obra">
+        <option value="canoa">Cantiga: A Canoa Virou (Personalizada)</option>
+        <option value="rua">Cantiga: Se Essa Rua Fosse Minha</option>
+        <option value="alecrim">Cantiga: Alecrim Dourado</option>
+        <option value="tartaruga">História: A Corrida Sem Pressa (Esopo)</option>
+        <option value="ratinho">História: O Grande Amigo (Esopo)</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="nome">Nome da Criança ou Turma</label>
+      <input id="nome" type="text" value="Turma Maternal" maxlength="45">
+    </div>
+
+    <div class="campo">
+      <label for="escola">Escola ou Família</label>
+      <input id="escola" type="text" value="Escolinha Girassol" maxlength="50">
+    </div>
+
+    <div class="campo">
+      <label for="cidade">Cidade (opcional)</label>
+      <input id="cidade" type="text" value="" placeholder="Ex.: Belo Horizonte" maxlength="40">
+    </div>
+
+    <div class="campo">
+      <label for="companheiro">Companheiro do Mini Mundo</label>
+      <select id="companheiro">
+        <option value="kikico">Kikico (Jardineira Caramelo)</option>
+        <option value="tiao">Tião (Bandana Azul)</option>
+        <option value="nina">Nina (Laço Lilás)</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="modo">Versão das páginas</label>
+      <select id="modo">
+        <option value="com">Com texto (leitura mediada / cantiga)</option>
+        <option value="sem">Sem texto (livro-imagem para roda oral)</option>
+      </select>
+    </div>
+
+    <div class="campo campo-largo">
+      <label for="dedicatoria">Dedicatória da professora ou família</label>
+      <textarea id="dedicatoria">Feito com carinho para celebrar cada descoberta sem pressa da nossa turma.</textarea>
+    </div>
+
+    <div class="barra-acoes">
+      <button class="btn-imprimir" type="button" onclick="imprimirLivro()">Imprimir / Salvar em PDF</button>
+      <span class="nota-privacidade">100% no seu navegador · Nenhum nome é enviado ou salvo em servidor.</span>
+    </div>
+  </div>
+</section>
+
+<main id="livro-preview"></main>
+
+<script>
+const QR_SVG = `<svg viewBox="0 0 31 31" xmlns="http://www.w3.org/2000/svg"><path style="stroke:#2b1d12" transform="translate(1,1.5)" d="M0,0h1M1,0h1M2,0h1M3,0h1M4,0h1M5,0h1M6,0h1M10,0h1M12,0h1M14,0h1M19,0h1M22,0h1M23,0h1M24,0h1M25,0h1M26,0h1M27,0h1M28,0h1M0,1h1M6,1h1M9,1h1M10,1h1M12,1h1M16,1h1M17,1h1M20,1h1M22,1h1M28,1h1M0,2h1M2,2h1M3,2h1M4,2h1M6,2h1M9,2h1M14,2h1M15,2h1M17,2h1M18,2h1M19,2h1M20,2h1M22,2h1M24,2h1M25,2h1M26,2h1M28,2h1M0,3h1M2,3h1M3,3h1M4,3h1M6,3h1M9,3h1M10,3h1M11,3h1M12,3h1M13,3h1M16,3h1M22,3h1M24,3h1M25,3h1M26,3h1M28,3h1M0,4h1M2,4h1M3,4h1M4,4h1M6,4h1M9,4h1M11,4h1M17,4h1M18,4h1M20,4h1M22,4h1M24,4h1M25,4h1M26,4h1M28,4h1M0,5h1M6,5h1M8,5h1M9,5h1M10,5h1M11,5h1M12,5h1M15,5h1M16,5h1M17,5h1M18,5h1M19,5h1M20,5h1M22,5h1M28,5h1M0,6h1M1,6h1M2,6h1M3,6h1M4,6h1M5,6h1M6,6h1M8,6h1M10,6h1M12,6h1M14,6h1M16,6h1M18,6h1M20,6h1M22,6h1M23,6h1M24,6h1M25,6h1M26,6h1M27,6h1M28,6h1M10,7h1M13,7h1M15,7h1M16,7h1M17,7h1M18,7h1M19,7h1M0,8h1M3,8h1M5,8h1M6,8h1M8,8h1M9,8h1M10,8h1M12,8h1M14,8h1M16,8h1M20,8h1M21,8h1M23,8h1M0,9h1M2,9h1M3,9h1M7,9h1M9,9h1M10,9h1M12,9h1M13,9h1M15,9h1M16,9h1M17,9h1M18,9h1M20,9h1M21,9h1M22,9h1M25,9h1M28,9h1M2,10h1M3,10h1M4,10h1M5,10h1M6,10h1M7,10h1M10,10h1M11,10h1M13,10h1M14,10h1M15,10h1M18,10h1M19,10h1M20,10h1M23,10h1M24,10h1M25,10h1M26,10h1M27,10h1M0,11h1M1,11h1M2,11h1M3,11h1M9,11h1M11,11h1M13,11h1M16,11h1M20,11h1M22,11h1M24,11h1M26,11h1M27,11h1M0,12h1M2,12h1M5,12h1M6,12h1M8,12h1M10,12h1M11,12h1M12,12h1M14,12h1M15,12h1M17,12h1M20,12h1M21,12h1M22,12h1M25,12h1M27,12h1M28,12h1M0,13h1M1,13h1M2,13h1M3,13h1M4,13h1M5,13h1M8,13h1M11,13h1M13,13h1M14,13h1M15,13h1M16,13h1M17,13h1M19,13h1M20,13h1M21,13h1M1,14h1M2,14h1M3,14h1M5,14h1M6,14h1M8,14h1M9,14h1M10,14h1M11,14h1M12,14h1M13,14h1M14,14h1M17,14h1M21,14h1M25,14h1M26,14h1M27,14h1M28,14h1M0,15h1M1,15h1M2,15h1M3,15h1M4,15h1M5,15h1M8,15h1M10,15h1M12,15h1M15,15h1M17,15h1M18,15h1M20,15h1M22,15h1M23,15h1M24,15h1M25,15h1M27,15h1M0,16h1M6,16h1M7,16h1M8,16h1M9,16h1M10,16h1M12,16h1M13,16h1M17,16h1M20,16h1M27,16h1M2,17h1M3,17h1M5,17h1M9,17h1M13,17h1M14,17h1M15,17h1M16,17h1M18,17h1M20,17h1M21,17h1M22,17h1M23,17h1M25,17h1M28,17h1M0,18h1M3,18h1M4,18h1M5,18h1M6,18h1M9,18h1M10,18h1M11,18h1M14,18h1M15,18h1M16,18h1M17,18h1M18,18h1M21,18h1M23,18h1M24,18h1M27,18h1M28,18h1M2,19h1M3,19h1M5,19h1M7,19h1M10,19h1M14,19h1M17,19h1M20,19h1M21,19h1M23,19h1M24,19h1M27,19h1M28,19h1M0,20h1M2,20h1M4,20h1M5,20h1M6,20h1M10,20h1M15,20h1M16,20h1M19,20h1M20,20h1M21,20h1M22,20h1M23,20h1M24,20h1M26,20h1M8,21h1M9,21h1M12,21h1M14,21h1M15,21h1M17,21h1M18,21h1M19,21h1M20,21h1M24,21h1M26,21h1M27,21h1M28,21h1M0,22h1M1,22h1M2,22h1M3,22h1M4,22h1M5,22h1M6,22h1M12,22h1M17,22h1M18,22h1M20,22h1M22,22h1M24,22h1M27,22h1M0,23h1M6,23h1M8,23h1M11,23h1M14,23h1M15,23h1M16,23h1M18,23h1M20,23h1M24,23h1M25,23h1M26,23h1M28,23h1M0,24h1M2,24h1M3,24h1M4,24h1M6,24h1M9,24h1M17,24h1M18,24h1M20,24h1M21,24h1M22,24h1M23,24h1M24,24h1M27,24h1M0,25h1M2,25h1M3,25h1M4,25h1M6,25h1M8,25h1M9,25h1M11,25h1M19,25h1M20,25h1M22,25h1M23,25h1M24,25h1M25,25h1M26,25h1M28,25h1M0,26h1M2,26h1M3,26h1M4,26h1M6,26h1M12,26h1M17,26h1M19,26h1M20,26h1M24,26h1M25,26h1M26,26h1M28,26h1M0,27h1M6,27h1M11,27h1M12,27h1M15,27h1M17,27h1M18,27h1M19,27h1M20,27h1M21,27h1M24,27h1M27,27h1M0,28h1M1,28h1M2,28h1M3,28h1M4,28h1M5,28h1M6,28h1M8,28h1M10,28h1M11,28h1M14,28h1M15,28h1M16,28h1M17,28h1M20,28h1M21,28h1M22,28h1M25,28h1M27,28h1"/></svg>`;
+
+const PERSONAGENS = {
+  kikico: { nome: 'Kikico', img: '/assets/kikico.webp' },
+  tiao:   { nome: 'Tião',   img: '/assets/tiao.webp' },
+  nina:   { nome: 'Nina',   img: '/assets/nina.webp' }
+};
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function montarObra(tipo, nome, escola, comp) {
+  const n = nome || 'nossa turma';
+  const e = escola || 'nossa escola';
+  const c = comp.nome;
+  const mapa = {
+    canoa: {
+      titulo: `A Canoa Mansa de ${n}`,
+      origem: 'Cantiga tradicional brasileira (Domínio Público)',
+      musica: true,
+      paginas: [
+        { imgs: [comp.img, '/assets/tiao-sentado.webp'], texto: `A canoa balançou,\nMas ninguém se assustou!\nFoi na água bem calminha\nQue ${n} passeou.` },
+        { imgs: ['/assets/kikico.webp', '/assets/nina.webp'], texto: `Rema, rema bem devagar,\nCom ${c} a acompanhar.\nNa escola ${e},\nTodo mundo vai cantar!` },
+        { imgs: ['/assets/mamae.webp', '/assets/papai.webp'], texto: `Se eu fosse um peixinho\nE soubesse nadar,\nEu levava ${n}\nPara a margem descansar.` },
+        { imgs: [comp.img, '/assets/kikico.webp'], texto: `E a canoa chegou,\nNa areia encostou!\nCom um sorriso bem tranquilo,\nNosso canto terminou.` }
+      ]
+    },
+    rua: {
+      titulo: `Se Essa Rua Fosse de ${n}`,
+      origem: 'Cantiga tradicional brasileira (Domínio Público)',
+      musica: true,
+      paginas: [
+        { imgs: ['/assets/kikico.webp', comp.img], texto: `Se essa rua, se essa rua\nFosse de ${n},\nA gente enfeitava\nCom flores de cor de mel.` },
+        { imgs: ['/assets/nina.webp', '/assets/tiao.webp'], texto: `Com pedrinhas bem macias,\nBrilhando sob o sol,\nPara ${c} e os amigos\nOuvirem o rouxinol.` },
+        { imgs: ['/assets/mamae.webp', '/assets/papai.webp'], texto: `Nessa rua tem um bosque\nQue se chama Acolhimento,\nOnde a turma de ${e}\nBrinca sem esquecimento.` },
+        { imgs: [comp.img, '/assets/tiao-sentado.webp'], texto: `No caminho de volta,\nSem pressa de chegar,\n${n} dá um abraço\nAntes de descansar.` }
+      ]
+    },
+    alecrim: {
+      titulo: `O Alecrim Dourado de ${e}`,
+      origem: 'Cantiga tradicional brasileira (Domínio Público)',
+      musica: true,
+      paginas: [
+        { imgs: [comp.img, '/assets/nina.webp'], texto: `Alecrim, alecrim dourado\nQue nasceu no jardim de ${e},\nCheirando a manhã calma\nPara alegrar ${n}.` },
+        { imgs: ['/assets/kikico.webp', '/assets/tiao.webp'], texto: `Foi ${c} quem me disse assim:\nQue a flor do campo é o alecrim!\nRegando com cuidado,\nCresce bonito assim.` },
+        { imgs: ['/assets/mamae.webp', '/assets/papai.webp'], texto: `Cada folhinha verde\nLembra um gesto de amor,\nQue ${n} compartilha\nCom calma e com calor.` },
+        { imgs: [comp.img, '/assets/kikico.webp'], texto: `Alecrim, alecrim dourado,\nGuardado no coração,\nPara cantar bem baixinho\nJuntos, de mãos dadas, então.` }
+      ]
+    },
+    tartaruga: {
+      titulo: `${n} e a Corrida Sem Pressa`,
+      origem: 'Baseado em A Tartaruga e a Lebre (Esopo · Domínio Público)',
+      musica: false,
+      paginas: [
+        { imgs: ['/assets/kikico.webp', comp.img], texto: `Numa manhã dourada em ${e}, ${n} e ${c} decidiram fazer um passeio diferente: ver quem chegava até a árvore grande olhando mais flores no caminho.` },
+        { imgs: ['/assets/tiao.webp', '/assets/nina.webp'], texto: `No começo, alguns quiseram ir muito depressa. Mas ${n} lembrou que, quando a gente anda devagarinho, consegue ouvir o passarinho e ajudar quem precisa.` },
+        { imgs: [comp.img, '/assets/tiao-sentado.webp'], texto: `Cada passo calmo deixou a caminhada mais gostosa. ${c} sorriu ao ver toda a turma respeitando o tempo de cada amigo.` },
+        { imgs: ['/assets/kikico.webp', '/assets/nina.webp'], texto: `No fim, todos chegaram juntos debaixo da sombra fresquinha! Porque em ${e}, o mais bonito não é correr, é caminhar em boa companhia.` }
+      ]
+    },
+    ratinho: {
+      titulo: `O Pequeno Grande Gestinho de ${n}`,
+      origem: 'Baseado em O Leão e o Ratinho (Esopo · Domínio Público)',
+      musica: false,
+      paginas: [
+        { imgs: ['/assets/tiao.webp', comp.img], texto: `No quintal tranquilo de ${e}, ${c} estava descansando quando um amigo pequenino tropeçou numa folha seca bem perto dele.` },
+        { imgs: ['/assets/kikico.webp', '/assets/nina.webp'], texto: `Em vez de ficar bravo, ${c} respirou fundo e respondeu com gentileza — exatamente como ${n} aprende todos os dias.` },
+        { imgs: ['/assets/mamae.webp', '/assets/papai.webp'], texto: `Mais tarde, quando um brinquedo caiu num cantinho bem estreito, foram as mãozinhas pequenas de ${n} que conseguiram alcançar e ajudar!` },
+        { imgs: [comp.img, '/assets/kikico.webp'], texto: `Todos bateram palmas baixinho. Mesmo quem é pequeno tem um coração enorme para cuidar dos amigos.` }
+      ]
+    }
+  };
+  return mapa[tipo] || mapa.canoa;
+}
+
+function renderizar() {
+  const tipo = document.getElementById('obra').value;
+  const nome = document.getElementById('nome').value.trim() || 'Turma Maternal';
+  const escola = document.getElementById('escola').value.trim() || 'Nossa Escola';
+  const cidade = document.getElementById('cidade').value.trim();
+  const compKey = document.getElementById('companheiro').value;
+  const modo = document.getElementById('modo').value;
+  const dedic = document.getElementById('dedicatoria').value.trim();
+  const comp = PERSONAGENS[compKey];
+  const obra = montarObra(tipo, nome, escola, comp);
+  const localTxt = cidade ? `${escola} · ${cidade}` : escola;
+  const total = obra.paginas.length + 2;
+
+  const rodape = (num) => `
+    <footer class="folha-rodape">
+      <small>Página ${String(num).padStart(2,'0')} / ${String(total).padStart(2,'0')} · Mini Mundo do Kikico · ${esc(obra.origem)}</small>
+      <a class="qr-box" href="https://kikico.com.br/p/pers-yt" target="_blank" rel="noopener">
+        <span><strong>Ouça e assista no YouTube</strong>Toque ou aponte a câmera</span>
+        ${QR_SVG}
+      </a>
+    </footer>`;
+
+  let html = `
+    <article class="folha">
+      <div class="folha-topo">
+        <span class="folha-tag">Edição Personalizada · Mini Mundo do Kikico</span>
+        <span class="folha-escola">${esc(localTxt)}</span>
+      </div>
+      <div class="folha-miolo">
+        <div class="palco-mini">
+          <img src="${comp.img}" alt="${esc(comp.nome)}">
+          <img src="/assets/kikico.webp" alt="Kikico">
+        </div>
+        <div class="texto-area">
+          <h2>${esc(obra.titulo)}</h2>
+          <p>Preparado especialmente para <strong>${esc(nome)}</strong>.</p>
+          ${dedic ? `<div class="dedicatoria">“${esc(dedic)}”</div>` : ''}
+        </div>
+      </div>
+      ${rodape(1)}
+    </article>`;
+
+  obra.paginas.forEach((p, i) => {
+    const imgsHtml = p.imgs.map(src => `<img src="${src}" alt="Ilustração Mini Mundo do Kikico">`).join('');
+    const txtHtml = modo === 'com'
+      ? `<div class="texto-area">${obra.musica ? `<div class="verso-musica">${esc(p.texto)}</div>` : `<p>${esc(p.texto)}</p>`}</div>`
+      : `<div class="texto-area"><p style="color:#8C7662;font-style:italic;font-size:1rem">Versão livro-imagem (sem texto): convide ${esc(nome)} a contar o que está acontecendo nesta cena.</p></div>`;
+    html += `
+      <article class="folha">
+        <div class="folha-topo">
+          <span class="folha-tag">${esc(obra.titulo)}</span>
+          <span class="folha-escola">${esc(localTxt)}</span>
+        </div>
+        <div class="folha-miolo">
+          <div class="palco-mini">${imgsHtml}</div>
+          ${txtHtml}
+        </div>
+        ${rodape(i + 2)}
+      </article>`;
+  });
+
+  html += `
+    <article class="folha">
+      <div class="folha-topo">
+        <span class="folha-tag">Continue no Mini Mundo do Kikico</span>
+        <span class="folha-escola">${esc(localTxt)}</span>
+      </div>
+      <div class="folha-miolo">
+        <div class="palco-mini">
+          <img src="/assets/tiao.webp" alt="Tião">
+          <img src="/assets/nina.webp" alt="Nina">
+        </div>
+        <div class="texto-area">
+          <h2>Baixe a coleção completa de 20 páginas</h2>
+          <p>Acesse <strong>kikico.com.br/escolas</strong> para baixar gratuitamente os livros ilustrados completos e assistir aos episódios calmos no YouTube <strong>@minimundodokikico</strong>.</p>
+          <p style="font-size:1rem;color:#2D5A27">Quer encomendar um livro ou vídeo sob medida para sua escola? Fale conosco pelo Instagram @minimundodokikico.</p>
+        </div>
+      </div>
+      ${rodape(total)}
+    </article>`;
+
+  document.getElementById('livro-preview').innerHTML = html;
+}
+
+function imprimirLivro() {
+  gtag('event', 'imprimir_pdf_personalizado', {
+    obra: document.getElementById('obra').value,
+    modo: document.getElementById('modo').value,
+    transport_type: 'beacon'
+  });
+  window.print();
+}
+
+['obra','nome','escola','cidade','companheiro','modo','dedicatoria'].forEach(id => {
+  document.getElementById(id).addEventListener('input', renderizar);
+  document.getElementById(id).addEventListener('change', renderizar);
+});
+renderizar();
+</script>
+</body>
+</html>
