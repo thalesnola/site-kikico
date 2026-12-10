@@ -53,6 +53,7 @@
     <a href="#turma">A turma</a>
     <a href="#series">Séries</a>
     <a href="#familia">Em família</a>
+    <a href="editorial/">Editorial</a>
     <a href="escolas/">Escolas</a>
   </nav>
   <a class="botao botao-pequeno" href="https://www.youtube.com/@minimundodokikico" target="_blank" rel="noopener" onclick="if(typeof gtag==='function'){gtag('event','clique_youtube_topo',{origem:'topo'});}">▶ YouTube</a>
@@ -121,7 +122,10 @@
       <source src="assets/apresentacao.mp4" type="video/mp4">
       Seu navegador não toca este vídeo. <a href="https://www.youtube.com/watch?v=QmAoUcw_Nso">Assista no YouTube</a>.
     </video>
-    <p data-rev><a href="https://www.youtube.com/watch?v=QmAoUcw_Nso" rel="noopener">Assistir em 4K no YouTube</a></p>
+    <div class="botoes botoes-centro" data-rev style="margin-top:1rem">
+      <a class="botao" href="editorial/" onclick="if(typeof gtag==='function'){gtag('event','clique_editorial',{origem:'porque'});}">📖 Ler o Editorial do Kikico</a>
+      <a class="botao botao-claro" href="https://www.youtube.com/watch?v=QmAoUcw_Nso" rel="noopener">Assistir em 4K no YouTube</a>
+    </div>
   </div>
 </section>
 <script>
@@ -435,6 +439,14 @@ document.getElementById('video-porque').addEventListener('play', function () {
           <a class="botao botao-pequeno botao-claro" href="escolas/personalizar/">Personalizar</a>
         </div>
       </article>
+      <article class="serie-cartao" data-rev style="--d:0.07s">
+        <h3>Editorial do Kikico</h3>
+        <p>Manifesto da família, doutrina científica de baixa estimulação (com fontes oficiais), personagens, mini-mundos, playlists e o projeto 01#.COM (Codinho).</p>
+        <p class="serie-meta">Leitura aberta · Referências &amp; QR Codes</p>
+        <div class="serie-botoes">
+          <a class="botao botao-pequeno" href="editorial/" onclick="if(typeof gtag==='function'){gtag('event','clique_editorial',{origem:'series'});}">Ler o Editorial</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -490,7 +502,7 @@ document.getElementById('video-porque').addEventListener('play', function () {
 
 <footer class="rodape">
   <p>Fale com a gente: <a href="mailto:contato@kikico.com.br">contato@kikico.com.br</a></p>
-  <p><a href="sobre.html">Sobre o projeto</a> · <a href="politica-de-privacidade.html">Política de privacidade</a></p>
+  <p><a href="editorial/">Editorial do Kikico</a> · <a href="escolas/">Escolas</a> · <a href="sobre.html">Sobre o projeto</a> · <a href="politica-de-privacidade.html">Política de privacidade</a></p>
   <p class="miudo">Este site não usa cookies, rastreadores nem formulários. © 2026 Mini Mundo do Kikico · feito de família para família.</p>
 </footer>
 

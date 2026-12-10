@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Editorial do Kikico · Mini Mundo do Kikico &amp; Projeto 01#.COM</title>
+<meta name="description" content="Editorial do Kikico: contextualização, doutrina científica de baixa estimulação visual e sonora, realidade social das famílias, personagens, mini-mundos, playlists gratuitas e o projeto 01#.COM (Codinho)." />
+<meta name="theme-color" content="#FFF6EC" />
+<meta name="color-scheme" content="light" />
+<link rel="canonical" href="https://kikico.com.br/editorial/" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content="Mini Mundo do Kikico" />
+<meta property="og:url" content="https://kikico.com.br/editorial/" />
+<meta property="og:title" content="Editorial do Kikico · Mini Mundo do Kikico &amp; Projeto 01#.COM" />
+<meta property="og:description" content="Um desenho calmo para eles. Um respiro sem culpa para você. Conheça a doutrina científica de baixa estimulação, a turma, os mini-mundos, as playlists e o projeto 01#.COM." />
+<meta property="og:image" content="https://kikico.com.br/assets/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../assets/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+<link rel="preload" href="../assets/fontes/fredoka.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../assets/fontes/nunito.woff2" as="font" type="font/woff2" crossorigin />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PHVJ25LKRX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PHVJ25LKRX');
+</script>
+<style>
+@font-face { font-family: "Fredoka"; src: url("../assets/fontes/fredoka.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("../assets/fontes/nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+
+:root {
+  --fundo: #FFF6EC;
+  --parede: #F8E3D3;
+  --claro: #FBEBDD;
+  --papel: #FFFDF9;
+  --texto: #4A3525;
+  --texto-forte: #2B1D12;
+  --suave: #745B49;
+  --borda: #ECD9C6;
+  --botao: #A9430D;
+  --botao-sombra: #7A300A;
+  --noite: #2E2A4A;
+  --noite-2: #1E1B34;
+  --amarelo: #FAE467;
+  --k1: #D45711;
+  --i1: #FDB324;
+  --k2: #B09A41;
+  --i2: #7DA0C0;
+  --c: #B9728F;
+  --o: #DA6B55;
+  --titulo: "Fredoka", "Arial Rounded MT Bold", "Avenir Next Rounded", system-ui, sans-serif;
+  --corpo: "Nunito", "Avenir Next Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --raio: 28px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #FFF6EC 0%, #FDEBDD 100%);
+  color: var(--texto);
+  font: 500 1.04rem/1.66 var(--corpo);
+  overflow-x: clip;
+  padding-bottom: 48px;
+}
+img { max-width: 100%; display: block; }
+h1, h2, h3, h4 { font-family: var(--titulo); font-weight: 600; color: var(--texto-forte); line-height: 1.12; margin: 0 0 .45em; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.1rem, 5.2vw, 3.6rem); }
+h1 em { font-style: normal; color: var(--k1); }
+h2 { font-size: clamp(1.65rem, 3.6vw, 2.45rem); }
+h3 { font-size: 1.24rem; }
+p { margin: 0 0 .9em; }
+a { color: var(--botao); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: .9em;
+  background: rgba(212, 87, 17, .1);
+  color: var(--botao);
+  padding: 2px 7px;
+  border-radius: 8px;
+  word-break: break-word;
+}
+
+/* Topo idêntico ao site */
+.topo {
+  position: sticky; top: 0; z-index: 40;
+  max-width: 1060px; margin: 0 auto;
+  padding: 12px 16px 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.marca {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  color: var(--texto-forte); font: 600 1rem var(--titulo);
+  background: rgba(255,253,249,.92); border: 1px solid var(--borda);
+  padding: 5px 15px 5px 5px; border-radius: 99px;
+  box-shadow: 0 6px 20px rgba(74,53,37,.08);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.marca img { width: 34px; height: 34px; border-radius: 50%; }
+.menu {
+  display: flex; flex-wrap: nowrap; gap: 2px;
+  background: rgba(255,253,249,.92); border: 1px solid var(--borda);
+  padding: 4px; border-radius: 99px;
+  box-shadow: 0 6px 20px rgba(74,53,37,.08);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.menu a {
+  text-decoration: none; color: var(--texto-forte); font: 700 .78rem var(--corpo);
+  padding: 5px 9px; border-radius: 99px; white-space: nowrap;
+}
+.menu a:hover { background: var(--claro); }
+
+main {
+  max-width: 1060px; margin: 10px auto 0; padding: 0 16px;
+  display: flex; flex-direction: column; gap: 28px;
+}
+
+.pagina {
+  position: relative;
+  background: var(--papel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: clamp(28px, 4.5vw, 52px) clamp(22px, 4.8vw, 56px);
+  box-shadow: 0 14px 40px rgba(74,53,37,.08);
+  overflow: hidden;
+  scroll-margin-top: 76px;
+}
+.pagina.suave { background: linear-gradient(170deg, #FFFDF9 0%, #FBEBDD 100%); }
+.pagina.terra {
+  background: linear-gradient(160deg, #FFFDF9 0%, #F9E6D6 100%);
+  border-color: rgba(212, 87, 17, .28);
+}
+.pagina.noite {
+  background: radial-gradient(circle at 82% 14%, rgba(250,228,103,.16), transparent 34%), linear-gradient(180deg, var(--noite) 0%, var(--noite-2) 100%);
+  color: #F4EDE4;
+  border-color: #3F3963;
+}
+.pagina.noite h2, .pagina.noite h3 { color: #FFF8EE; }
+.pagina.noite .sobretitulo { color: var(--amarelo); }
+.pagina.noite p { color: #E5DCD0; }
+
+/* Ilustrações espalhadas nos cantos das páginas */
+.canto {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  filter: drop-shadow(0 10px 14px rgba(74,53,37,.16));
+}
+.canto.tr { top: 14px; right: 18px; }
+.canto.tl { top: 14px; left: 18px; }
+.canto.br { bottom: -6px; right: 16px; }
+.canto.bl { bottom: -6px; left: 16px; }
+.canto.puff-mini { width: 62px; opacity: .94; }
+.canto.puff-md { width: 78px; opacity: .94; }
+.canto.char-sm { height: 118px; width: auto; }
+.canto.char-md { height: 152px; width: auto; }
+.canto.rot-l { transform: rotate(-7deg); }
+.canto.rot-r { transform: rotate(7deg); }
+
+.conteudo { position: relative; z-index: 2; }
+.pagina h2 { padding-right: 92px; }
+.pagina#capa h1, .pagina#capa h2 { padding-right: 0; }
+.com-margem-inf { padding-bottom: 92px; }
+
+.sobretitulo {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 800 .8rem var(--corpo); letter-spacing: .09em; text-transform: uppercase;
+  color: var(--botao); margin: 0 0 10px;
+}
+.ato-tag {
+  background: var(--amarelo); color: var(--texto-forte);
+  padding: 3px 11px; border-radius: 99px; font-weight: 800; letter-spacing: .05em;
+}
+.lead { font-size: clamp(1.06rem, 1.8vw, 1.24rem); color: var(--texto); max-width: 66ch; margin-bottom: 1.2em; }
+
+.puffs-barra {
+  display: flex; align-items: flex-end; justify-content: center; gap: 6px;
+  margin: 14px 0 18px;
+}
+.puffs-barra img { height: clamp(50px, 7.5vw, 76px); width: auto; filter: drop-shadow(0 6px 6px rgba(120,55,15,.18)); }
+
+figure { margin: 0; }
+.quadro {
+  border-radius: 22px; overflow: hidden;
+  border: 1px solid var(--borda);
+  background: var(--claro);
+  box-shadow: 0 12px 30px rgba(74,53,37,.11);
+}
+.quadro img { width: 100%; height: auto; display: block; }
+figcaption { font-size: .88rem; color: var(--suave); margin-top: 8px; line-height: 1.45; }
+
+.split { display: grid; grid-template-columns: 1.15fr .85fr; gap: 26px; align-items: center; }
+.split-inv { display: grid; grid-template-columns: .85fr 1.15fr; gap: 26px; align-items: center; }
+.split > *, .split-inv > *, .grid-2 > *, .grid-3 > *, .turma-grid > *, .qr-grid > * { min-width: 0; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+.cartao {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 22px;
+  padding: 20px 20px 18px;
+  box-shadow: 0 8px 24px rgba(74,53,37,.06);
+  border-top: 5px solid var(--cor, var(--k1));
+}
+.cartao h3 { font-size: 1.12rem; margin-bottom: 6px; }
+.cartao p { font-size: .95rem; margin: 0; color: var(--texto); }
+.cartao .pill {
+  display: inline-block; font: 800 .72rem var(--corpo); letter-spacing: .05em; text-transform: uppercase;
+  background: var(--claro); color: var(--texto-forte); padding: 3px 10px; border-radius: 99px; margin-bottom: 8px;
+}
+
+.manifesto {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-left: 6px solid var(--k1);
+  border-radius: 22px;
+  padding: 24px 26px;
+  box-shadow: 0 10px 28px rgba(74,53,37,.08);
+}
+.manifesto p { font-size: 1.07rem; line-height: 1.72; margin-bottom: .95em; }
+.manifesto p:last-child { margin-bottom: 0; }
+.manifesto .destaque {
+  font-family: var(--titulo); font-size: 1.28rem; color: var(--texto-forte);
+  line-height: 1.3; margin: 14px 0;
+  padding: 12px 16px; border-radius: 16px;
+  background: linear-gradient(90deg, rgba(250,228,103,.32), rgba(251,235,221,.6));
+}
+.assinatura {
+  display: inline-block; margin-top: 8px;
+  font: 700 .95rem var(--titulo); color: var(--botao);
+}
+
+.doutrina-faixa {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0;
+}
+.regra {
+  background: rgba(255,255,255,.88); border: 1px solid var(--borda);
+  border-radius: 18px; padding: 14px 16px;
+}
+.regra strong { display: block; font-family: var(--titulo); font-size: 1.04rem; color: var(--texto-forte); margin-bottom: 4px; }
+.regra span { font-size: .9rem; color: var(--texto); display: block; line-height: 1.48; }
+
+.ref-box {
+  margin-top: 16px; padding: 14px 18px; border-radius: 16px;
+  background: rgba(125,160,192,.13); border: 1px solid rgba(125,160,192,.35);
+  font-size: .9rem; color: var(--texto);
+}
+
+.turma-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 20px 0 18px;
+}
+.bicho {
+  background: #fff; border: 1px solid var(--borda); border-radius: 22px;
+  padding: 16px 14px; text-align: center;
+  box-shadow: 0 8px 22px rgba(74,53,37,.06);
+  display: flex; flex-direction: column;
+}
+.bicho-arte {
+  height: 175px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 10px;
+}
+.bicho-arte img { max-height: 100%; width: auto; object-fit: contain; }
+.bicho h3 { font-size: 1.08rem; margin-bottom: 4px; }
+.bicho p { font-size: .85rem; line-height: 1.45; margin: 0; color: var(--suave); }
+
+.playlist-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin: 18px 0;
+}
+.pl {
+  background: #fff; border: 1px solid var(--borda); border-radius: 18px;
+  padding: 14px 15px; display: flex; flex-direction: column; justify-content: space-between;
+  border-left: 5px solid var(--cor, var(--i1));
+}
+.pl h4 { font-size: 1.02rem; margin: 0 0 4px; color: var(--texto-forte); }
+.pl p { font-size: .86rem; line-height: 1.45; margin: 0 0 8px; color: var(--texto); }
+.pl-meta { font-size: .78rem; font-weight: 800; color: var(--suave); display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+.pl-meta a { font-size: .78rem; text-decoration: none; background: var(--claro); padding: 3px 9px; border-radius: 99px; color: var(--botao); }
+
+.geracoes {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: stretch; margin: 18px 0;
+}
+.ger-seta { display: grid; place-items: center; font: 700 1.8rem var(--titulo); color: var(--k1); padding: 0 4px; }
+.ger-box { background: #fff; border: 1px solid var(--borda); border-radius: 20px; padding: 18px 20px; }
+.ger-box h3 { font-size: 1.12rem; margin-bottom: 6px; }
+.ger-box p { font-size: .93rem; margin: 0; }
+
+/* Bloco de Referências Científicas e Legais */
+.referencias-lista {
+  list-style: none; padding: 0; margin: 14px 0 0;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+}
+.referencias-lista li {
+  background: #fff; border: 1px solid var(--borda); border-radius: 16px;
+  padding: 13px 15px; font-size: .88rem; line-height: 1.48;
+  border-left: 4px solid var(--i2);
+}
+.referencias-lista strong { display: block; color: var(--texto-forte); font-family: var(--titulo); font-size: .96rem; margin-bottom: 3px; }
+.referencias-lista a { display: inline-block; margin-top: 4px; font-size: .82rem; word-break: break-all; }
+
+/* QR Codes & Fechamento Noturno */
+.qr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 22px 0 20px; }
+.qr-card {
+  background: rgba(255,253,249,.98); color: var(--texto);
+  border-radius: 22px; padding: 18px 16px; text-align: center;
+  box-shadow: 0 12px 30px rgba(0,0,0,.24);
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+}
+.pagina.noite .qr-card h3 { color: var(--texto-forte); font-size: 1.12rem; margin: 12px 0 4px; }
+.pagina.noite .qr-card p { color: var(--texto); font-size: .88rem; margin: 0 0 12px; }
+.qr-box {
+  width: 148px; height: 148px; margin: 0 auto;
+  background: #fff; border-radius: 16px; padding: 8px;
+  border: 1px solid var(--borda);
+  display: grid; place-items: center;
+}
+.qr-box svg { width: 100%; height: 100%; display: block; }
+.qr-link {
+  display: inline-block; margin-top: 4px;
+  background: var(--botao); color: #fff; text-decoration: none;
+  font: 700 .84rem var(--corpo); padding: 7px 14px; border-radius: 99px;
+}
+.contato-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(250,228,103,.32);
+  border-radius: 20px; padding: 16px 22px; margin-top: 16px;
+}
+.contato-bar a { color: var(--amarelo); font-size: 1.08rem; }
+.pagina.noite .contato-bar code { background: rgba(250,228,103,.18); color: var(--amarelo); }
+
+@media (max-width: 860px) {
+  .menu { display: none; }
+  .split, .split-inv, .grid-2, .grid-3, .doutrina-faixa, .playlist-grid, .qr-grid, .referencias-lista { grid-template-columns: 1fr; }
+  .turma-grid { grid-template-columns: repeat(2, 1fr); }
+  .geracoes { grid-template-columns: 1fr; }
+  .ger-seta { transform: rotate(90deg); padding: 4px 0; }
+  .pagina h2 { padding-right: 0; }
+  .com-margem-inf { padding-bottom: 64px; }
+  .canto.char-sm, .canto.char-md { height: 78px; opacity: .24; }
+  .canto.puff-mini, .canto.puff-md { width: 42px; opacity: .35; }
+}
+
+.voltar-btn {
+  text-decoration: none;
+  background: var(--botao); color: #fff; font: 700 .84rem var(--corpo);
+  padding: 8px 15px; border-radius: 99px; box-shadow: 0 4px 0 var(--botao-sombra);
+  white-space: nowrap;
+}
+.voltar-btn:hover { transform: translateY(1px); box-shadow: 0 3px 0 var(--botao-sombra); }
+.rodape-web {
+  max-width: 1060px; margin: 22px auto 0; padding: 0 16px;
+  text-align: center; font-size: .9rem; color: var(--suave);
+}
+.rodape-web a { color: var(--botao); }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <a class="marca" href="../">
+    <img src="../assets/avatar.webp" alt="Mini Mundo do Kikico" />
+    <span>Mini Mundo do Kikico</span>
+  </a>
+  <nav class="menu" aria-label="Atos do Editorial">
+    <a href="#manifesto">Manifesto</a>
+    <a href="#doutrina">Ciência</a>
+    <a href="#turma">Turma</a>
+    <a href="#minimundos">Mini-Mundos</a>
+    <a href="#playlists">Playlists</a>
+    <a href="#codinho">01#.COM</a>
+    <a href="#referencias">Fontes</a>
+    <a href="#contato">Acesso</a>
+  </nav>
+  <a class="voltar-btn" href="../">← Voltar ao site</a>
+</header>
+
+<main>
+
+<!-- ===================== ATO I · CAPA ===================== -->
+<section class="pagina suave com-margem-inf" id="capa">
+  <img class="canto tl puff-mini rot-l" src="../assets/puff-k1.webp" alt="" aria-hidden="true" />
+  <img class="canto tr puff-mini rot-r" src="../assets/puff-o.webp" alt="" aria-hidden="true" />
+  <img class="canto br char-md" src="../assets/kikico.webp" alt="" aria-hidden="true" />
+  <img class="canto bl char-sm" src="../assets/nina.webp" alt="" aria-hidden="true" />
+
+  <div class="conteudo" style="text-align:center;">
+    <p class="sobretitulo" style="justify-content:center;">
+      <span class="ato-tag">Editorial do Kikico · 2026–2027</span>
+      <span>Feito de família, para famílias</span>
+    </p>
+    <h1>Um desenho calmo para eles.<br><em>Um respiro sem culpa para você.</em></h1>
+    <p class="lead" style="margin:0 auto 16px;">
+      Contextualização, doutrina científica de baixa estimulação, realidade social, catálogo de séries do <strong>Mini Mundo do Kikico (MMK)</strong> e o salto cinematográfico do projeto <strong><code>01#.COM</code> (Codinho)</strong> — um ecossistema audiovisual <strong>100% gratuito</strong>, produzido inteiramente por uma família brasileira.
+    </p>
+
+    <div class="puffs-barra" aria-hidden="true">
+      <img src="../assets/puff-k1.webp" alt="K" />
+      <img src="../assets/puff-i1.webp" alt="I" />
+      <img src="../assets/puff-k2.webp" alt="K" />
+      <img src="../assets/puff-i2.webp" alt="I" />
+      <img src="../assets/puff-c.webp" alt="C" />
+      <img src="../assets/puff-o.webp" alt="O" />
+    </div>
+
+    <figure style="max-width:780px; margin:0 auto;">
+      <div class="quadro">
+        <img src="../assets/og.jpg" alt="Kikico, Nina e Tião sorrindo sobre os puffs coloridos K-I-K-I-C-O na sala clara de luz dourada" />
+      </div>
+      <figcaption>A sala do Mini Mundo do Kikico: luz quente, cores pacíficas, sem sustos, sem pressa — e com convite gentil para desligar a televisão e voltar a brincar.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== ATO II · MANIFESTO DO PAPAI ===================== -->
+<section class="pagina" id="manifesto">
+  <img class="canto tr puff-mini rot-r" src="../assets/puff-i1.webp" alt="" aria-hidden="true" />
+  <img class="canto bl puff-mini rot-l" src="../assets/puff-i2.webp" alt="" aria-hidden="true" />
+
+  <div class="conteudo">
+    <p class="sobretitulo"><span class="ato-tag">Ato II</span> A Voz de Quem Cria · Manifesto do Papai</p>
+    <h2>Por que existe o Mini Mundo do Kikico?</h2>
+    <p class="lead">Antes de existir estúdio, roteiro ou canal, existiu uma casa comum, um filho de dois anos e uma escolha honesta diante da televisão.</p>
+
+    <div class="split">
+      <div class="manifesto">
+        <p><strong>"Oi, eu sou o Papai do Kikico.</strong> Aqui em casa, tela não é à vontade. A gente prefere chão, quintal, livro, terra no joelho e colo."</p>
+        <div class="destaque">
+          A tela não é a primeira opção.<br>
+          Não é a única opção.<br>
+          E não é a melhor opção para os nossos pequenos.
+        </div>
+        <p>"Mas a vida real não acontece em manual perfeito. Tem dia em que o trabalho não termina, a jornada dobra, não existe babá, não existe cuidadora e não existe rede de apoio por perto. O jantar precisa ir ao fogo, a casa precisa respirar — e, naquela meia hora, a única saída possível é ligar a televisão."</p>
+        <p>"Se aí na sua casa também é assim, <strong>tá tudo bem. Aqui também é.</strong> O que não precisa estar tudo bem é entregar o cérebro em formação do seu filho a vídeos feitos para hipnotizar com cortes a cada dois segundos, cores gritantes e barulho sem fim."</p>
+        <p>"Foi por isso que nasceu o <strong>Mini Mundo do Kikico</strong>: desenhos longos, calmos, sem correria e sem gritaria. Conteúdo infantil saudável — ou, para os pais mais exigentes, como a gente, <strong>o de menor dano</strong>. Tanto que nós mesmos criamos, em família, cada história que o nosso filho pode assistir, inspirada nos mini-mundos dele — e colocamos tudo de graça no ar para outras famílias."</p>
+        <span class="assinatura">— Feito de família, para famílias. 🧡</span>
+      </div>
+
+      <figure>
+        <div class="quadro" style="max-width:360px; margin:0 auto;">
+          <img src="../assets/apresentacao-capa.jpg" alt="O Papai do Kikico no estúdio caseiro com a câmera, tela de edição e a esfera luminosa Codinho ao lado" />
+        </div>
+        <figcaption style="text-align:center;">Quadro oficial do vídeo de apresentação do canal: do quarto de casa para milhares de salas brasileiras.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ATO III · CONTEXTO SOCIAL + DOUTRINA CIENTÍFICA ===================== -->
+<section class="pagina suave com-margem-inf" id="doutrina">
+  <img class="canto tr puff-md rot-r" src="../assets/puff-k2.webp" alt="" aria-hidden="true" />
+  <img class="canto br char-sm" src="../assets/tiao-sentado.webp" alt="" aria-hidden="true" />
+
+  <div class="conteudo">
+    <p class="sobretitulo"><span class="ato-tag">Ato III</span> Realidade Social &amp; Doutrina Científica de Baixa Estimulação</p>
+    <h2>Entre a culpa dos pais e a ciência da primeira infância</h2>
+    <p class="lead">O Mini Mundo do Kikico (MMK) nasce no encontro de duas verdades urgentes: a <strong>exaustão real das famílias trabalhadoras</strong> e a <strong>ciência da atenção infantil</strong>.</p>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="cartao" style="--cor: var(--o);">
+        <span class="pill">Contexto Social Brasileiro</span>
+        <h3>Quem segura a rotina sem babá e sem rede de apoio?</h3>
+        <p>Milhões de famílias de classe média e baixa trabalham o dia inteiro — frequentemente em dois empregos — sem condições de contratar cuidadoras ou contar com avós por perto. Dizer apenas <em>"proíba a tela"</em> sem oferecer alternativa real gera culpa e abandona os pais ao algoritmo. Por isso o MMK é <strong>100% gratuito</strong>, sem assinatura e sem anúncios intrusivos, levando cuidado de alto padrão a qualquer casa com uma televisão ou celular.</p>
+      </div>
+      <div class="cartao" style="--cor: var(--i2);">
+        <span class="pill">Base Científica · Redução de Dano</span>
+        <h3>Por que o ritmo importa tanto entre 1 e 6 anos?</h3>
+        <p>A <strong>Sociedade Brasileira de Pediatria (SBP)</strong>, a <strong>Organização Mundial da Saúde (OMS)</strong> e a <strong>Academia Americana de Pediatria (AAP)</strong> recomendam evitar telas antes dos 2 anos e priorizar conteúdo lento, linear e mediado a partir daí. O estudo clássico de <em>Lillard &amp; Peterson (Pediatrics, 2011)</em> demonstrou que desenhos de cortes frenéticos reduzem imediatamente a função executiva e o autocontrole de crianças pequenas, enquanto narrativas calmas e cotidianas preservam a regulação emocional.</p>
+      </div>
+    </div>
+
+    <div class="split-inv" style="margin-bottom:18px;">
+      <figure>
+        <div class="quadro">
+          <img src="../assets/calma-960.webp" alt="Kikico, Nina e Tião deitados no tapete claro lendo um livro ilustrado sob a luz suave da janela" />
+        </div>
+        <figcaption>Chão, livro e calma: a estética de papel creme e luz natural desacelera o olhar em vez de sequestrá-lo.</figcaption>
+      </figure>
+
+      <div>
+        <h3 style="margin-bottom:8px;">As 6 Regras Basilares de Baixa Estimulação do MMK</h3>
+        <div class="doutrina-faixa">
+          <div class="regra"><strong>1. Planos longos (6 a 15 segundos)</strong><span>Teste dos 15 segundos: câmera estável, poucos cortes, tempo real para a criança olhar e compreender.</span></div>
+          <div class="regra"><strong>2. Intensidade sonora pacífica</strong><span>Áudio normalizado em -16,5 <em>Loudness Units relative to Full Scale</em> (LUFS — unidade internacional de intensidade sonora), com música acústica discreta e zero sustos.</span></div>
+          <div class="regra"><strong>3. Paleta pacífica</strong><span>Base papel creme (<code>#FFF6EC</code>) e tons terrosos ou pastéis — proibidos neon, flashes e contraste agressivo.</span></div>
+          <div class="regra"><strong>4. Fala serena (até 130 palavras por minuto)</strong><span>Cadência de conto lido no colo (abaixo de 130 palavras por minuto — WPM), com pausas reais de silêncio para associar fala e cena.</span></div>
+          <div class="regra"><strong>5. Histórias do cotidiano</strong><span>Um pequeno acontecimento por vez, sem vilões, sem correria e sem tramas paralelas que gerem ansiedade.</span></div>
+          <div class="regra"><strong>6. Fim que devolve ao chão</strong><span>Todo episódio encerra claramente e convida a desligar a tela para brincar, conversar ou dormir.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ref-box">
+      <strong>Compromisso ético e institucional:</strong> alinhado ao <em>Marco Legal da Primeira Infância (Lei nº 13.257/2016)</em>, à <em>Proposta de Emenda à Constituição (PEC) da Primeira Infância (PEC 34/2024)</em>, às diretrizes do <em>Grupo de Trabalho (GT) Saúde na Era Digital</em> da SBP e à <em>Lei de Proteção à Privacidade Infantil Online dos Estados Unidos (COPPA)</em> — sem coleta de dados de crianças e sem chamadas comerciais infantis. Todas as fontes oficiais estão linkadas ao final deste editorial.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ATO IV · PERSONAGENS PRINCIPAIS ===================== -->
+<section class="pagina com-margem-inf" id="turma">
+  <img class="canto tr puff-mini rot-r" src="../assets/puff-i2.webp" alt="" aria-hidden="true" />
+  <img class="canto bl puff-mini rot-l" src="../assets/puff-c.webp" alt="" aria-hidden="true" />
+
+  <div class="conteudo">
+    <p class="sobretitulo"><span class="ato-tag">Ato IV</span> Elenco Principal · Quem Mora Nessa Sala</p>
+    <h2>Uma família brasileira de verdade, traduzida em carinho tridimensional</h2>
+    <p class="lead">Cada personagem nasce de vínculos afetivos reais — sem caricaturas agressivas e sem vilões. Nas histórias de virtudes, os dois cães atuam como irmãos mais velhos que acolhem e ensinam pelo exemplo.</p>
+
+    <div class="turma-grid">
+      <article class="bicho">
+        <div class="bicho-arte"><img src="../assets/kikico.webp" alt="Kikico de jardineira caramelo acenando" /></div>
+        <h3>Kikico</h3>
+        <p>2 anos no Mini Mundo (e 6 no Codinho). Curioso, risonho, apaixonado por rodas, bichos e puxar carrinhos por um barbante.</p>
+      </article>
+      <article class="bicho">
+        <div class="bicho-arte"><img src="../assets/papai.webp" alt="Papai de camiseta azul-marinho e barba grisalha" /></div>
+        <h3>Papai</h3>
+        <p>Protetor, observador e bem-humorado. Brinca no chão, inventa rimas na hora e conduz as descobertas sem pressa.</p>
+      </article>
+      <article class="bicho">
+        <div class="bicho-arte"><img src="../assets/mamae.webp" alt="Mamãe de cabelos pretos soltos e sorriso aberto" /></div>
+        <h3>Mamãe</h3>
+        <p>Alegre e coração organizador da casa. Escuta, pergunta, abraça e transforma o dia numa história inteira.</p>
+      </article>
+      <article class="bicho">
+        <div class="bicho-arte"><img src="../assets/nina.webp" alt="Nina golden retriever clara com lacinho lilás" /></div>
+        <h3>Nina</h3>
+        <p>Golden clara, elétrica e protetora, sempre com o lacinho roxo na orelha direita. Corre na frente e volta para buscar a turma.</p>
+      </article>
+      <article class="bicho">
+        <div class="bicho-arte"><img src="../assets/tiao-sentado.webp" alt="Tião golden retriever grandão de bandana azul" /></div>
+        <h3>Tião</h3>
+        <p>Golden grandão, desengonçado e sereno. Fala mansa de cavalheiro paciente: senta, observa e ensina o poder da calma.</p>
+      </article>
+    </div>
+
+    <div class="split" style="margin-top:16px;">
+      <figure>
+        <div class="quadro">
+          <img src="img/turma-vila.jpg" alt="Escala oficial da turma da Vila dos Sonhos: Nina, Kikico, Tião, gato Fubá, ratinho Dudu e Passarinho" />
+        </div>
+        <figcaption>Turma da Vila dos Sonhos: proporção oficial de Kikico, Nina e Tião ao lado de Fubá, Dudu e Passarinho.</figcaption>
+      </figure>
+      <div class="cartao" style="--cor: var(--k2);">
+        <span class="pill">Família Ampliada &amp; Gerações</span>
+        <h3>Os avós, os tios e a casa cheia</h3>
+        <p>O universo se expande com a família que toda criança brasileira reconhece: <strong>Nanã e Vô Zé na fazenda</strong> (ele sempre com um gatinho no bolso), <strong>Vó Elza e Vô Có</strong> (almoço de domingo e a oficina onde nasce o Codinho), <strong>Vó Nhanhanha, Vó Mé, Vó Sí e Vô Tonton</strong>, o padrinho <strong>Didi</strong> e os primos — celebrando a convivência entre gerações.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ATO V · OS MINI-MUNDOS ===================== -->
+<section class="pagina suave com-margem-inf" id="minimundos">
+  <img class="canto tr puff-mini rot-r" src="../assets/puff-k1.webp" alt="" aria-hidden="true" />
+  <img class="canto br char-sm" src="../assets/tiao.webp" alt="" aria-hidden="true" />
+
+  <div class="conteudo">
+    <p class="sobretitulo"><span class="ato-tag">Ato V</span> Territórios Afetivos · Os Mini-Mundos</p>
+    <h2>Cenários que a criança reconhece e revisita com segurança</h2>
+    <p class="lead">Cada episódio carrega o nome de um mini-mundo recorrente. A repetição saudável dos lugares cria pertencimento, memória espacial e sensação de casa.</p>
+
+    <div class="grid-3">
+      <article class="cartao" style="--cor: var(--k1);">
+        <span class="pill">Mini-Mundo 01</span>
+        <h3>🚗 Vila das Rodas</h3>
+        <p>O primeiro mini-mundo do Kikico: a rua de manhã, a calçada e a frota afetiva puxada por barbante — o jipe azul <em>Carrão</em>, o guincho <em>Tonico</em> e o caminhão de lixo <em>Dona Lila</em>.</p>
+      </article>
+      <article class="cartao" style="--cor: var(--k2);">
+        <span class="pill">Mini-Mundo 02</span>
+        <h3>🌿 Fazenda de Nanã e Vô Zé</h3>
+        <p>Árvores de copa larga, terra batida avermelhada, lagoa com trapiche de madeira, o cavalo branco de passo manso, Nanã e Vô Zé com um gatinho sapeca no bolso e mesa farta na varanda.</p>
+      </article>
+      <article class="cartao" style="--cor: var(--c);">
+        <span class="pill">Mini-Mundo 03</span>
+        <h3>🏡 Casa da Vó Elza e Vô Có</h3>
+        <p>Pátio ladrilhado, parede de vasos floridos, o portão que faz <em>"plim"</em> a cada parente que chega no domingo — e a oficina de madeira onde mora a curiosidade.</p>
+      </article>
+      <article class="cartao" style="--cor: var(--i1);">
+        <span class="pill">Mini-Mundo 04</span>
+        <h3>🌻 Família da Mamãe &amp; Roça</h3>
+        <p>Três irmãs pertinho, o canarinho <em>Sol</em> solto pela casa, o terreiro da roça de Vó Sí e Vô Tonton, rede vermelha na varanda, galinhas e o gesto delicado do <em>"faz o carinho"</em>.</p>
+      </article>
+      <article class="cartao" style="--cor: var(--i2);">
+        <span class="pill">Mini-Mundo 05</span>
+        <h3>🌙 O Quarto &amp; A Vila dos Sonhos</h3>
+        <p>O quarto em meia-luz com estrelas no teto, onde os avós leem histórias antes de dormir, e a Vila dos Sonhos — onde os bichinhos vivem pequenas lições de convivência.</p>
+      </article>
+      <article class="cartao" style="--cor: var(--o);">
+        <span class="pill">Mini-Mundo 06</span>
+        <h3>🏖️ Quintal das Virtudes &amp; Praia</h3>
+        <p>O quintal de girassóis do Abecedário A–Z e a Viagem à Praia — mar calmo, conchinhas no balde, pôr do sol dourado e canções originais sobre o mundo.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ATO VI · PLAYLISTS & ESCOLAS ===================== -->
+<section class="pagina" id="playlists">
+  <img class="canto tr puff-md rot-r" src="../assets/puff-i1.webp" alt="" aria-hidden="true" />
+  <img class="canto bl puff-mini rot-l" src="../assets/puff-o.webp" alt="" aria-hidden="true" />
+
+  <div class="conteudo">
+    <p class="sobretitulo"><span class="ato-tag">Ato VI</span> Catálogo Digital Aberto · YouTube &amp; Escolas</p>
+    <h2>As playlists existentes — organizadas para cada hora do dia</h2>
+    <p class="lead">Todo o acervo é estruturado por momento da rotina familiar (manhã, aprendizado, tarde calma e hora de dormir), com foco crescente em <strong>Televisão Inteligente (Smart TV) em família</strong> e apoio gratuito a educadores.</p>
+
+    <div class="playlist-grid">
+      <div class="pl" style="--cor: var(--k1);">
+        <div><h4>Kikico na Vila dos Sonhos</h4><p>Histórias longas e calmas com Kikico e os bichinhos da vila, que terminam na hora certa.</p></div>
+        <div class="pl-meta"><span>21+ episódios</span><a href="https://www.youtube.com/playlist?list=PLV128Q5Y-ZYE" target="_blank" rel="noopener">Abrir ↗</a></div>
+      </div>
+      <div class="pl" style="--cor: var(--noite);">
+        <div><h4>Noite de Histórias</h4><p>Contos de fada, lendas e folclore brasileiro narrados devagar pelos avós para embalar o sono (inclui compilações de 1 hora).</p></div>
+        <div class="pl-meta"><span>13+ episódios</span><a href="https://www.youtube.com/playlist?list=PLA9EyGsU3mzs" target="_blank" rel="noopener">Abrir ↗</a></div>
+      </div>
+      <div class="pl" style="--cor: var(--c);">
+        <div><h4>Abecedário de Virtudes (A–Z)</h4><p>De Amizade a Zelo: uma virtude por letra, deixando sempre uma pergunta simples para conversar depois do desenho.</p></div>
+        <div class="pl-meta"><span>26 episódios</span><a href="https://www.youtube.com/playlist?list=PLRFOTMydZRa4" target="_blank" rel="noopener">Abrir ↗</a></div>
+      </div>
+      <div class="pl" style="--cor: var(--i2);">
+        <div><h4>Porque Papai?</h4><p>Curiosidades cotidianas da infância — torneira, balança, semáforo — respondidas com serenidade por papai e mamãe.</p></div>
+        <div class="pl-meta"><span>11 episódios</span><a href="https://www.youtube.com/playlist?list=PLKakI9Uyh3tU" target="_blank" rel="noopener">Abrir ↗</a></div>
+      </div>
+      <div class="pl" style="--cor: var(--k2);">
+        <div><h4>Viagens do Kikico</h4><p>Passeios serenos pelos estados do Brasil, descobrindo paisagens, culturas e sons regionais um de cada vez.</p></div>
+        <div class="pl-meta"><span>6 episódios</span><a href="https://www.youtube.com/playlist?list=PLa6Sw8RzHwXU" target="_blank" rel="noopener">Abrir ↗</a></div>
+      </div>
+      <div class="pl" style="--cor: var(--i1);">
+        <div><h4>Aquarela do Kikico</h4><p>Kikico diz oi e boa noite aos bichos do Brasil em estética suave de livro ilustrado.</p></div>
+        <div class="pl-meta"><span>Em expansão</span><a href="https://www.youtube.com/playlist?list=PLKYq6g-93Tiw" target="_blank" rel="noopener">Abrir ↗</a></div>
+      </div>
+      <div class="pl" style="--cor: var(--noite);">
+        <div><h4>Músicas de Ninar</h4><p>Canções de ninar brasileiras e clássicas em volume pacífico (-16,5 LUFS), incluindo compilação contínua de 1 hora.</p></div>
+        <div class="pl-meta"><span>Rotina noturna</span><a href="https://www.youtube.com/playlist?list=PLCm_C6cRPdas" target="_blank" rel="noopener">Abrir ↗</a></div>
+      </div>
+      <div class="pl" style="--cor: var(--o);">
+        <div><h4>Músicas &amp; Canções do Mini Mundo</h4><p>Cantigas brasileiras reinventadas sem pressa e canções originais para cantar e desacelerar juntos.</p></div>
+        <div class="pl-meta"><span>22+ faixas</span><a href="https://www.youtube.com/playlist?list=PLCrAVPOwE3eo" target="_blank" rel="noopener">Abrir ↗</a></div>
+      </div>
+      <div class="pl" style="--cor: var(--k1);">
+        <div><h4>Histórias em Família — Mini-Mundos</h4><p>Os episódios especiais de família (Vila das Rodas e novos mini-mundos) e pílulas curtas (<em>Shorts da Vila</em> e <em>Shorts do Abecedário</em>).</p></div>
+        <div class="pl-meta"><span>Série âncora</span><a href="https://www.youtube.com/playlist?list=PLeVKONEu3aKI" target="_blank" rel="noopener">Abrir ↗</a></div>
+      </div>
+    </div>
+
+    <div class="split" style="margin-top:16px;">
+      <div class="cartao" style="--cor: var(--k2);">
+        <span class="pill">Distribuição Aberta · kikico.com.br/escolas</span>
+        <h3>Hub Gratuito para Escolas, Creches e Famílias</h3>
+        <p>Além dos vídeos, o projeto oferece gratuitamente no site <strong>4 volumes de livros ilustrados em Formato Portátil de Documento (PDF — 8 arquivos, com e sem texto para contação de histórias)</strong>, <strong>6 cantigas brasileiras em áudio calmo</strong> e um gerador personalizado para professores usarem em sala — unindo tela consciente e leitura fora dela.</p>
+      </div>
+      <figure>
+        <div class="quadro">
+          <img src="../assets/abc-960.webp" alt="Nina brincando com os puffs coloridos A, B e C no tapete da sala" />
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ATO VII · PROJETO 01#.COM (CODINHO) ===================== -->
+<section class="pagina terra com-margem-inf" id="codinho">
+  <img class="canto tr puff-mini rot-r" src="../assets/puff-k2.webp" alt="" aria-hidden="true" />
+  <img class="canto br char-sm" src="../assets/kikico.webp" alt="" aria-hidden="true" />
+
+  <div class="conteudo">
+    <p class="sobretitulo"><span class="ato-tag">Ato VII · Carro-Chefe 2027</span> Projeto <code>01#.COM</code> (Codinho)</p>
+    <h2>Da geração que brincava na terra à geração que cresce com telas</h2>
+    <p class="lead">
+      Quando a criança cresce dos 2 para os 6 anos, o Mini Mundo cresce com ela. <strong><code>01#.COM</code></strong> (apelidado pelo Kikico de <strong>Codinho</strong>) é uma série brasileira de animação tridimensional em padrão de longa-metragem — <strong>Episódio Zero (EP00) de cerca de 9,5 minutos mais 26 episódios de 7 minutos</strong>, para crianças de 4 a 7 anos e seus pais — sobre o tema mais decisivo da nossa época: <strong>o que continua sendo humano na era da Inteligência Artificial (IA)</strong>.
+    </p>
+
+    <div class="geracoes">
+      <div class="ger-box" style="border-top: 5px solid var(--k1);">
+        <h3>🪨 Ontem: a geração da terra vermelha</h3>
+        <p>Anos 50 e 60, campinho de terra batida no <strong>Caial, zona rural de Araçuaí, em Minas Gerais (MG)</strong>. Os irmãos <strong>Bada</strong> e <strong>Tical</strong> jogam descalços com uma bola de couro furada. Entre o couro e a câmara fica preso um punhado de terra vermelha — rica em <strong>minerais de terras raras</strong> na ficção da série. Adultos e engenheiros, os dois descobrem ao microscópio que a luz vem dos grãos daquela terra e costuram o primeiro circuito.</p>
+      </div>
+      <div class="ger-seta" aria-hidden="true">⟶</div>
+      <div class="ger-box" style="border-top: 5px solid var(--i2);">
+        <h3>✨ Hoje: a geração das telas e da IA</h3>
+        <p>Décadas depois, a bola de couro dorme dentro de um <strong>globo de vidro fosco com cinta de latão</strong> na oficina do Vô Có. Quando Kikico (aos 6 anos) alinha dois risquinhos no aro, desperta <strong><code>01#.com</code></strong>: uma Inteligência Artificial sem rosto feita de constelação âmbar, que conhece rádio, mapas e arquivos — mas <strong>trava em <code>0,5</code> diante do afeto humano</strong> e aprende com o menino a fazer perguntas.</p>
+      </div>
+    </div>
+
+    <div class="split" style="margin:18px 0;">
+      <figure>
+        <div class="quadro">
+          <img src="img/campinho-caial.jpg" alt="Campinho do Caial em Araçuaí ao lusco-fusco com terra vermelha e duas pedras de trave" />
+        </div>
+        <figcaption><strong>Episódio Zero (EP00 — "A bola de terra vermelha"):</strong> raízes brasileiras no Vale do Jequitinhonha — sem vilões e sem discurso, olhando com delicadeza tanto o que a terra dá quanto o que ela custa.</figcaption>
+      </figure>
+      <figure>
+        <div class="quadro">
+          <img src="img/codinho-piloto.jpg" alt="Kikico aos 6 anos, Vô Có e a esfera luminosa Codinho na oficina de madeira" />
+        </div>
+        <figcaption><strong>Quadro real em produção do Episódio 1 (EP01):</strong> Kikico, Vô Có e <code>01#.com</code> na oficina — a ponte afetiva entre o saber das mãos e o mundo digital.</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid-3">
+      <figure>
+        <div class="quadro"><img src="img/bola-couro.jpg" alt="Bola de couro remendada com terra vermelha no miolo e aro de latão" /></div>
+        <figcaption>A bola original de couro e terra vermelha que origina o miolo do Codinho.</figcaption>
+      </figure>
+      <figure>
+        <div class="quadro"><img src="img/codinho-estados.jpg" alt="Quatro estados luminosos da esfera constelação Codinho" /></div>
+        <figcaption>Sem rosto humano: a esfera expressa atenção só pela luz âmbar — nunca finge ser gente.</figcaption>
+      </figure>
+      <figure>
+        <div class="quadro"><img src="img/codinho-escala.jpg" alt="Kikico aos 6 anos diante da esfera constelação na oficina" /></div>
+        <figcaption><em>"Não sou um quem. Sou um o quê."</em> — uma série pensada para pais e filhos assistirem lado a lado.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ATO VIII · REFERÊNCIAS OFICIAIS ===================== -->
+<section class="pagina suave" id="referencias">
+  <img class="canto tr puff-mini rot-r" src="../assets/puff-i2.webp" alt="" aria-hidden="true" />
+  <div class="conteudo">
+    <p class="sobretitulo"><span class="ato-tag">Fontes &amp; Referências</span> Base Científica e Legal Citada Neste Editorial</p>
+    <h2>Consulte diretamente as fontes oficiais</h2>
+    <p class="lead">Cada diretriz citada no Editorial do Kikico está apoiada em recomendações públicas de pediatria, literatura científica revisada por pares e legislação vigente de proteção à infância.</p>
+
+    <ul class="referencias-lista">
+      <li>
+        <strong>Sociedade Brasileira de Pediatria (SBP) — Manual #Menos Telas #Mais Saúde</strong>
+        Diretrizes do Grupo de Trabalho Saúde na Era Digital para exposição a telas por faixa etária e saúde infantil.
+        <a href="https://www.sbp.com.br/especiais/menos-telas-mais-saude/" target="_blank" rel="noopener">sbp.com.br/especiais/menos-telas-mais-saude/ ↗</a>
+      </li>
+      <li>
+        <strong>Organização Mundial da Saúde (OMS) — Diretrizes para Menores de 5 Anos</strong>
+        <em>Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age</em> (OMS, Genebra).
+        <a href="https://www.who.int/publications/i/item/9789241550536" target="_blank" rel="noopener">who.int/publications/i/item/9789241550536 ↗</a>
+      </li>
+      <li>
+        <strong>Academia Americana de Pediatria (AAP) — Media and Young Minds</strong>
+        Declaração de política pediátrica sobre mídia digital, qualidade narrativa e mediação familiar na primeira infância.
+        <a href="https://publications.aap.org/pediatrics/article/138/5/e20162591/60503/Media-and-Young-Minds" target="_blank" rel="noopener">publications.aap.org/pediatrics/article/138/5/e20162591 ↗</a>
+      </li>
+      <li>
+        <strong>Lillard &amp; Peterson (2011) — Revista Pediatrics</strong>
+        <em>The Immediate Impact of Different Types of Television on Young Children's Executive Function</em> (efeito do ritmo acelerado versus ritmo calmo).
+        <a href="https://publications.aap.org/pediatrics/article/128/4/644/30738/The-Immediate-Impact-of-Different-Types-of" target="_blank" rel="noopener">publications.aap.org/pediatrics/article/128/4/644 ↗</a>
+      </li>
+      <li>
+        <strong>Marco Legal da Primeira Infância — Lei nº 13.257/2016 (Brasil)</strong>
+        Texto oficial no Portal da Legislação da Presidência da República estabelecendo políticas públicas integradas de 0 a 6 anos.
+        <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13257.htm" target="_blank" rel="noopener">planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13257.htm ↗</a>
+      </li>
+      <li>
+        <strong>Proposta de Emenda à Constituição da Primeira Infância (PEC 34/2024)</strong>
+        Acompanhamento oficial da tramitação legislativa na Câmara dos Deputados (aprovada em 2 turnos e enviada ao Senado).
+        <a href="https://www.camara.leg.br/propostas-legislativas/2478525" target="_blank" rel="noopener">camara.leg.br/propostas-legislativas/2478525 ↗</a>
+      </li>
+      <li style="grid-column: 1 / -1;">
+        <strong>Lei de Proteção à Privacidade Infantil Online dos Estados Unidos (COPPA — Federal Trade Commission)</strong>
+        Regras internacionais de proteção de dados e conformidade para conteúdo infantil (<em>Made for Kids</em>) em plataformas digitais.
+        <a href="https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa" target="_blank" rel="noopener">ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa ↗</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== ATO IX · NOITE, CÓDIGOS QR & CONTATO ===================== -->
+<section class="pagina noite com-margem-inf" id="contato">
+  <img class="canto tr puff-mini rot-r" src="../assets/puff-o.webp" alt="" aria-hidden="true" />
+  <img class="canto bl puff-mini rot-l" src="../assets/puff-c.webp" alt="" aria-hidden="true" />
+
+  <div class="conteudo">
+    <p class="sobretitulo"><span class="ato-tag">Encerramento</span> Boa Noite, e Bem-Vindo à Nossa Sala</p>
+    <h2>Conheça, assista, compartilhe — e construa com a gente</h2>
+    <p class="lead">Aponte a câmera do celular para os <strong>Códigos de Resposta Rápida (QR Codes)</strong> ou toque nos links abaixo para abrir o canal no YouTube, o site gratuito para famílias e escolas e o nosso Instagram.</p>
+
+    <figure style="max-width:740px; margin:0 auto 18px;">
+      <div class="quadro" style="border-color:rgba(250,228,103,.32);">
+        <img src="../assets/noite-960.webp" alt="A sala do Mini Mundo à noite com abajur aceso; Kikico, Nina e Tião dormem abraçados nos puffs K-I-K-I-C-O" />
+      </div>
+    </figure>
+
+    <div class="qr-grid">
+      <article class="qr-card">
+        <div class="qr-box"><!-- Created with qrencode 4.1.1 (https://fukuchi.org/works/qrencode/index.html) -->
+<svg width="4.34cm" height="4.34cm" viewBox="0 0 41 41" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+	<g id="QRcode">
+		<rect x="0" y="0" width="41" height="41" fill="#ffffff"/>
+		<path style="stroke:#a9430d" transform="translate(2,2.5)" d="M0,0h1M1,0h1M2,0h1M3,0h1M4,0h1M5,0h1M6,0h1M9,0h1M11,0h1M13,0h1M14,0h1M15,0h1M16,0h1M19,0h1M20,0h1M22,0h1M23,0h1M24,0h1M26,0h1M27,0h1M28,0h1M30,0h1M31,0h1M32,0h1M33,0h1M34,0h1M35,0h1M36,0h1M0,1h1M6,1h1M8,1h1M10,1h1M12,1h1M15,1h1M16,1h1M17,1h1M19,1h1M20,1h1M24,1h1M25,1h1M26,1h1M30,1h1M36,1h1M0,2h1M2,2h1M3,2h1M4,2h1M6,2h1M9,2h1M11,2h1M12,2h1M13,2h1M14,2h1M15,2h1M18,2h1M23,2h1M26,2h1M28,2h1M30,2h1M32,2h1M33,2h1M34,2h1M36,2h1M0,3h1M2,3h1M3,3h1M4,3h1M6,3h1M9,3h1M11,3h1M12,3h1M13,3h1M15,3h1M16,3h1M17,3h1M20,3h1M23,3h1M25,3h1M26,3h1M27,3h1M28,3h1M30,3h1M32,3h1M33,3h1M34,3h1M36,3h1M0,4h1M2,4h1M3,4h1M4,4h1M6,4h1M10,4h1M14,4h1M16,4h1M17,4h1M18,4h1M19,4h1M20,4h1M21,4h1M25,4h1M26,4h1M27,4h1M30,4h1M32,4h1M33,4h1M34,4h1M36,4h1M0,5h1M6,5h1M8,5h1M9,5h1M11,5h1M14,5h1M18,5h1M26,5h1M28,5h1M30,5h1M36,5h1M0,6h1M1,6h1M2,6h1M3,6h1M4,6h1M5,6h1M6,6h1M8,6h1M10,6h1M12,6h1M14,6h1M16,6h1M18,6h1M20,6h1M22,6h1M24,6h1M26,6h1M28,6h1M30,6h1M31,6h1M32,6h1M33,6h1M34,6h1M35,6h1M36,6h1M8,7h1M9,7h1M10,7h1M11,7h1M13,7h1M15,7h1M18,7h1M19,7h1M20,7h1M24,7h1M26,7h1M4,8h1M5,8h1M6,8h1M7,8h1M10,8h1M11,8h1M12,8h1M14,8h1M15,8h1M17,8h1M21,8h1M27,8h1M30,8h1M31,8h1M35,8h1M0,9h1M1,9h1M2,9h1M4,9h1M5,9h1M8,9h1M9,9h1M10,9h1M11,9h1M15,9h1M18,9h1M26,9h1M27,9h1M28,9h1M32,9h1M33,9h1M34,9h1M1,10h1M3,10h1M4,10h1M5,10h1M6,10h1M7,10h1M9,10h1M10,10h1M14,10h1M16,10h1M18,10h1M19,10h1M23,10h1M24,10h1M25,10h1M26,10h1M27,10h1M29,10h1M31,10h1M32,10h1M0,11h1M5,11h1M11,11h1M15,11h1M18,11h1M19,11h1M20,11h1M21,11h1M22,11h1M23,11h1M26,11h1M27,11h1M28,11h1M29,11h1M32,11h1M34,11h1M36,11h1M0,12h1M2,12h1M3,12h1M6,12h1M9,12h1M11,12h1M13,12h1M19,12h1M21,12h1M22,12h1M23,12h1M27,12h1M29,12h1M30,12h1M31,12h1M34,12h1M35,12h1M0,13h1M2,13h1M4,13h1M5,13h1M7,13h1M8,13h1M11,13h1M12,13h1M14,13h1M15,13h1M20,13h1M22,13h1M23,13h1M24,13h1M25,13h1M27,13h1M28,13h1M29,13h1M32,13h1M34,13h1M1,14h1M3,14h1M6,14h1M7,14h1M9,14h1M12,14h1M14,14h1M16,14h1M17,14h1M18,14h1M20,14h1M21,14h1M26,14h1M27,14h1M28,14h1M33,14h1M34,14h1M35,14h1M0,15h1M4,15h1M5,15h1M7,15h1M9,15h1M10,15h1M11,15h1M12,15h1M14,15h1M15,15h1M18,15h1M20,15h1M23,15h1M24,15h1M26,15h1M34,15h1M36,15h1M0,16h1M1,16h1M2,16h1M6,16h1M7,16h1M8,16h1M11,16h1M12,16h1M16,16h1M18,16h1M19,16h1M20,16h1M21,16h1M23,16h1M24,16h1M26,16h1M27,16h1M29,16h1M30,16h1M33,16h1M34,16h1M35,16h1M36,16h1M0,17h1M2,17h1M4,17h1M9,17h1M14,17h1M17,17h1M19,17h1M20,17h1M24,17h1M26,17h1M27,17h1M28,17h1M29,17h1M32,17h1M33,17h1M34,17h1M0,18h1M1,18h1M2,18h1M5,18h1M6,18h1M18,18h1M20,18h1M21,18h1M23,18h1M24,18h1M26,18h1M27,18h1M30,18h1M31,18h1M32,18h1M33,18h1M0,19h1M5,19h1M9,19h1M10,19h1M11,19h1M15,19h1M17,19h1M18,19h1M20,19h1M21,19h1M22,19h1M23,19h1M24,19h1M26,19h1M27,19h1M31,19h1M32,19h1M34,19h1M35,19h1M36,19h1M0,20h1M2,20h1M4,20h1M5,20h1M6,20h1M7,20h1M9,20h1M10,20h1M11,20h1M12,20h1M14,20h1M16,20h1M17,20h1M18,20h1M19,20h1M23,20h1M24,20h1M29,20h1M30,20h1M33,20h1M34,20h1M1,21h1M2,21h1M3,21h1M4,21h1M5,21h1M7,21h1M9,21h1M19,21h1M20,21h1M23,21h1M27,21h1M32,21h1M33,21h1M34,21h1M3,22h1M6,22h1M7,22h1M11,22h1M12,22h1M15,22h1M16,22h1M17,22h1M19,22h1M22,22h1M24,22h1M25,22h1M26,22h1M27,22h1M28,22h1M29,22h1M30,22h1M34,22h1M0,23h1M1,23h1M2,23h1M4,23h1M7,23h1M10,23h1M13,23h1M14,23h1M17,23h1M18,23h1M21,23h1M24,23h1M26,23h1M28,23h1M31,23h1M33,23h1M34,23h1M35,23h1M2,24h1M3,24h1M4,24h1M5,24h1M6,24h1M7,24h1M8,24h1M9,24h1M10,24h1M12,24h1M13,24h1M15,24h1M16,24h1M18,24h1M19,24h1M22,24h1M25,24h1M26,24h1M27,24h1M29,24h1M30,24h1M31,24h1M34,24h1M35,24h1M36,24h1M0,25h1M1,25h1M2,25h1M3,25h1M9,25h1M12,25h1M14,25h1M15,25h1M17,25h1M18,25h1M19,25h1M22,25h1M24,25h1M25,25h1M26,25h1M27,25h1M28,25h1M32,25h1M33,25h1M2,26h1M4,26h1M5,26h1M6,26h1M7,26h1M8,26h1M9,26h1M11,26h1M13,26h1M17,26h1M18,26h1M19,26h1M21,26h1M23,26h1M24,26h1M25,26h1M26,26h1M27,26h1M29,26h1M31,26h1M32,26h1M33,26h1M34,26h1M2,27h1M4,27h1M7,27h1M10,27h1M12,27h1M14,27h1M19,27h1M23,27h1M26,27h1M28,27h1M30,27h1M31,27h1M32,27h1M34,27h1M36,27h1M0,28h1M1,28h1M6,28h1M7,28h1M11,28h1M12,28h1M13,28h1M14,28h1M17,28h1M18,28h1M19,28h1M21,28h1M22,28h1M24,28h1M27,28h1M28,28h1M29,28h1M30,28h1M31,28h1M32,28h1M34,28h1M36,28h1M8,29h1M9,29h1M10,29h1M11,29h1M15,29h1M16,29h1M19,29h1M20,29h1M21,29h1M23,29h1M28,29h1M32,29h1M33,29h1M35,29h1M0,30h1M1,30h1M2,30h1M3,30h1M4,30h1M5,30h1M6,30h1M8,30h1M11,30h1M15,30h1M18,30h1M23,30h1M25,30h1M26,30h1M28,30h1M30,30h1M32,30h1M33,30h1M34,30h1M0,31h1M6,31h1M8,31h1M11,31h1M12,31h1M15,31h1M16,31h1M17,31h1M18,31h1M24,31h1M28,31h1M32,31h1M34,31h1M36,31h1M0,32h1M2,32h1M3,32h1M4,32h1M6,32h1M8,32h1M9,32h1M11,32h1M13,32h1M15,32h1M16,32h1M19,32h1M20,32h1M22,32h1M23,32h1M24,32h1M28,32h1M29,32h1M30,32h1M31,32h1M32,32h1M33,32h1M34,32h1M35,32h1M36,32h1M0,33h1M2,33h1M3,33h1M4,33h1M6,33h1M9,33h1M10,33h1M11,33h1M14,33h1M16,33h1M18,33h1M19,33h1M20,33h1M21,33h1M22,33h1M25,33h1M26,33h1M27,33h1M30,33h1M31,33h1M32,33h1M34,33h1M0,34h1M2,34h1M3,34h1M4,34h1M6,34h1M10,34h1M14,34h1M16,34h1M17,34h1M26,34h1M27,34h1M30,34h1M31,34h1M34,34h1M35,34h1M0,35h1M6,35h1M10,35h1M11,35h1M12,35h1M13,35h1M14,35h1M15,35h1M17,35h1M18,35h1M24,35h1M26,35h1M31,35h1M32,35h1M34,35h1M35,35h1M0,36h1M1,36h1M2,36h1M3,36h1M4,36h1M5,36h1M6,36h1M9,36h1M10,36h1M14,36h1M16,36h1M17,36h1M18,36h1M23,36h1M24,36h1M27,36h1M30,36h1M34,36h1M35,36h1M36,36h1"/>
+	</g>
+</svg></div>
+        <h3>YouTube Oficial</h3>
+        <p>Episódios longos, compilações calmas para Smart TV e todas as playlists gratuitas.</p>
+        <a class="qr-link" href="https://www.youtube.com/@minimundodokikico" target="_blank" rel="noopener">youtube.com/@minimundodokikico</a>
+      </article>
+
+      <article class="qr-card">
+        <div class="qr-box"><!-- Created with qrencode 4.1.1 (https://fukuchi.org/works/qrencode/index.html) -->
+<svg width="3.49cm" height="3.49cm" viewBox="0 0 33 33" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+	<g id="QRcode">
+		<rect x="0" y="0" width="33" height="33" fill="#ffffff"/>
+		<path style="stroke:#4a3525" transform="translate(2,2.5)" d="M0,0h1M1,0h1M2,0h1M3,0h1M4,0h1M5,0h1M6,0h1M13,0h1M15,0h1M19,0h1M20,0h1M22,0h1M23,0h1M24,0h1M25,0h1M26,0h1M27,0h1M28,0h1M0,1h1M6,1h1M8,1h1M9,1h1M10,1h1M11,1h1M12,1h1M14,1h1M16,1h1M17,1h1M20,1h1M22,1h1M28,1h1M0,2h1M2,2h1M3,2h1M4,2h1M6,2h1M8,2h1M9,2h1M11,2h1M14,2h1M17,2h1M19,2h1M20,2h1M22,2h1M24,2h1M25,2h1M26,2h1M28,2h1M0,3h1M2,3h1M3,3h1M4,3h1M6,3h1M8,3h1M9,3h1M10,3h1M12,3h1M13,3h1M15,3h1M16,3h1M17,3h1M18,3h1M22,3h1M24,3h1M25,3h1M26,3h1M28,3h1M0,4h1M2,4h1M3,4h1M4,4h1M6,4h1M8,4h1M11,4h1M13,4h1M14,4h1M15,4h1M18,4h1M22,4h1M24,4h1M25,4h1M26,4h1M28,4h1M0,5h1M6,5h1M8,5h1M9,5h1M10,5h1M11,5h1M14,5h1M15,5h1M17,5h1M18,5h1M20,5h1M22,5h1M28,5h1M0,6h1M1,6h1M2,6h1M3,6h1M4,6h1M5,6h1M6,6h1M8,6h1M10,6h1M12,6h1M14,6h1M16,6h1M18,6h1M20,6h1M22,6h1M23,6h1M24,6h1M25,6h1M26,6h1M27,6h1M28,6h1M9,7h1M10,7h1M13,7h1M16,7h1M17,7h1M2,8h1M5,8h1M6,8h1M7,8h1M8,8h1M10,8h1M11,8h1M13,8h1M14,8h1M17,8h1M20,8h1M21,8h1M23,8h1M24,8h1M25,8h1M26,8h1M27,8h1M1,9h1M12,9h1M13,9h1M14,9h1M17,9h1M20,9h1M22,9h1M25,9h1M26,9h1M27,9h1M28,9h1M2,10h1M6,10h1M8,10h1M10,10h1M12,10h1M13,10h1M15,10h1M16,10h1M17,10h1M20,10h1M21,10h1M24,10h1M28,10h1M1,11h1M3,11h1M4,11h1M5,11h1M7,11h1M8,11h1M9,11h1M10,11h1M14,11h1M15,11h1M16,11h1M18,11h1M19,11h1M20,11h1M22,11h1M23,11h1M24,11h1M2,12h1M4,12h1M6,12h1M9,12h1M12,12h1M14,12h1M16,12h1M18,12h1M20,12h1M21,12h1M22,12h1M25,12h1M27,12h1M0,13h1M1,13h1M2,13h1M7,13h1M9,13h1M10,13h1M11,13h1M12,13h1M13,13h1M14,13h1M19,13h1M20,13h1M22,13h1M25,13h1M28,13h1M2,14h1M6,14h1M8,14h1M10,14h1M13,14h1M15,14h1M17,14h1M19,14h1M25,14h1M26,14h1M28,14h1M1,15h1M3,15h1M4,15h1M5,15h1M12,15h1M14,15h1M19,15h1M22,15h1M25,15h1M27,15h1M28,15h1M2,16h1M3,16h1M6,16h1M7,16h1M9,16h1M11,16h1M13,16h1M14,16h1M15,16h1M16,16h1M18,16h1M20,16h1M22,16h1M23,16h1M27,16h1M28,16h1M1,17h1M4,17h1M8,17h1M10,17h1M11,17h1M13,17h1M14,17h1M16,17h1M22,17h1M23,17h1M25,17h1M26,17h1M28,17h1M0,18h1M1,18h1M4,18h1M5,18h1M6,18h1M8,18h1M9,18h1M13,18h1M15,18h1M16,18h1M18,18h1M19,18h1M20,18h1M25,18h1M28,18h1M4,19h1M7,19h1M8,19h1M9,19h1M11,19h1M18,19h1M19,19h1M21,19h1M22,19h1M23,19h1M24,19h1M25,19h1M27,19h1M0,20h1M1,20h1M2,20h1M3,20h1M4,20h1M6,20h1M7,20h1M8,20h1M9,20h1M13,20h1M15,20h1M16,20h1M18,20h1M19,20h1M20,20h1M21,20h1M22,20h1M23,20h1M24,20h1M25,20h1M28,20h1M8,21h1M9,21h1M11,21h1M12,21h1M16,21h1M17,21h1M18,21h1M20,21h1M24,21h1M25,21h1M28,21h1M0,22h1M1,22h1M2,22h1M3,22h1M4,22h1M5,22h1M6,22h1M8,22h1M9,22h1M11,22h1M18,22h1M20,22h1M22,22h1M24,22h1M25,22h1M26,22h1M28,22h1M0,23h1M6,23h1M8,23h1M10,23h1M12,23h1M13,23h1M18,23h1M19,23h1M20,23h1M24,23h1M25,23h1M27,23h1M0,24h1M2,24h1M3,24h1M4,24h1M6,24h1M12,24h1M14,24h1M15,24h1M16,24h1M17,24h1M18,24h1M19,24h1M20,24h1M21,24h1M22,24h1M23,24h1M24,24h1M27,24h1M0,25h1M2,25h1M3,25h1M4,25h1M6,25h1M9,25h1M10,25h1M11,25h1M12,25h1M13,25h1M14,25h1M16,25h1M18,25h1M19,25h1M20,25h1M23,25h1M24,25h1M27,25h1M0,26h1M2,26h1M3,26h1M4,26h1M6,26h1M8,26h1M13,26h1M14,26h1M17,26h1M21,26h1M24,26h1M27,26h1M28,26h1M0,27h1M6,27h1M10,27h1M11,27h1M13,27h1M14,27h1M16,27h1M17,27h1M18,27h1M19,27h1M20,27h1M25,27h1M0,28h1M1,28h1M2,28h1M3,28h1M4,28h1M5,28h1M6,28h1M9,28h1M10,28h1M12,28h1M13,28h1M15,28h1M16,28h1M17,28h1M18,28h1M20,28h1M21,28h1M23,28h1M24,28h1M25,28h1M28,28h1"/>
+	</g>
+</svg></div>
+        <h3>Site &amp; Escolas</h3>
+        <p>Guia para pais, pausa de respiração, livros ilustrados em PDF e cantigas gratuitas.</p>
+        <a class="qr-link" href="https://kikico.com.br" target="_blank" rel="noopener">kikico.com.br</a>
+      </article>
+
+      <article class="qr-card">
+        <div class="qr-box"><!-- Created with qrencode 4.1.1 (https://fukuchi.org/works/qrencode/index.html) -->
+<svg width="4.34cm" height="4.34cm" viewBox="0 0 41 41" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+	<g id="QRcode">
+		<rect x="0" y="0" width="41" height="41" fill="#ffffff"/>
+		<path style="stroke:#b9728f" transform="translate(2,2.5)" d="M0,0h1M1,0h1M2,0h1M3,0h1M4,0h1M5,0h1M6,0h1M8,0h1M11,0h1M13,0h1M15,0h1M16,0h1M17,0h1M19,0h1M20,0h1M21,0h1M23,0h1M25,0h1M26,0h1M28,0h1M30,0h1M31,0h1M32,0h1M33,0h1M34,0h1M35,0h1M36,0h1M0,1h1M6,1h1M8,1h1M12,1h1M13,1h1M15,1h1M16,1h1M17,1h1M18,1h1M19,1h1M20,1h1M21,1h1M22,1h1M23,1h1M25,1h1M26,1h1M27,1h1M28,1h1M30,1h1M36,1h1M0,2h1M2,2h1M3,2h1M4,2h1M6,2h1M8,2h1M12,2h1M16,2h1M18,2h1M21,2h1M22,2h1M23,2h1M28,2h1M30,2h1M32,2h1M33,2h1M34,2h1M36,2h1M0,3h1M2,3h1M3,3h1M4,3h1M6,3h1M9,3h1M10,3h1M11,3h1M12,3h1M14,3h1M15,3h1M17,3h1M20,3h1M21,3h1M23,3h1M24,3h1M25,3h1M26,3h1M27,3h1M30,3h1M32,3h1M33,3h1M34,3h1M36,3h1M0,4h1M2,4h1M3,4h1M4,4h1M6,4h1M10,4h1M11,4h1M13,4h1M14,4h1M15,4h1M20,4h1M21,4h1M23,4h1M24,4h1M25,4h1M30,4h1M32,4h1M33,4h1M34,4h1M36,4h1M0,5h1M6,5h1M8,5h1M10,5h1M12,5h1M13,5h1M14,5h1M15,5h1M18,5h1M21,5h1M24,5h1M27,5h1M28,5h1M30,5h1M36,5h1M0,6h1M1,6h1M2,6h1M3,6h1M4,6h1M5,6h1M6,6h1M8,6h1M10,6h1M12,6h1M14,6h1M16,6h1M18,6h1M20,6h1M22,6h1M24,6h1M26,6h1M28,6h1M30,6h1M31,6h1M32,6h1M33,6h1M34,6h1M35,6h1M36,6h1M8,7h1M9,7h1M11,7h1M12,7h1M15,7h1M16,7h1M23,7h1M24,7h1M26,7h1M28,7h1M2,8h1M3,8h1M4,8h1M6,8h1M8,8h1M11,8h1M12,8h1M13,8h1M14,8h1M16,8h1M17,8h1M18,8h1M22,8h1M23,8h1M24,8h1M25,8h1M26,8h1M29,8h1M30,8h1M31,8h1M34,8h1M35,8h1M36,8h1M3,9h1M4,9h1M9,9h1M11,9h1M12,9h1M15,9h1M16,9h1M17,9h1M18,9h1M19,9h1M20,9h1M22,9h1M23,9h1M24,9h1M25,9h1M28,9h1M31,9h1M1,10h1M4,10h1M5,10h1M6,10h1M11,10h1M17,10h1M18,10h1M20,10h1M22,10h1M23,10h1M24,10h1M25,10h1M26,10h1M27,10h1M28,10h1M30,10h1M31,10h1M32,10h1M33,10h1M35,10h1M36,10h1M1,11h1M3,11h1M4,11h1M5,11h1M9,11h1M10,11h1M12,11h1M15,11h1M17,11h1M19,11h1M20,11h1M23,11h1M24,11h1M26,11h1M30,11h1M31,11h1M32,11h1M0,12h1M2,12h1M3,12h1M4,12h1M6,12h1M8,12h1M14,12h1M17,12h1M19,12h1M20,12h1M23,12h1M24,12h1M25,12h1M26,12h1M29,12h1M30,12h1M32,12h1M33,12h1M34,12h1M35,12h1M0,13h1M1,13h1M3,13h1M5,13h1M8,13h1M9,13h1M10,13h1M11,13h1M12,13h1M13,13h1M14,13h1M15,13h1M19,13h1M24,13h1M26,13h1M28,13h1M29,13h1M33,13h1M34,13h1M1,14h1M2,14h1M3,14h1M6,14h1M8,14h1M10,14h1M12,14h1M13,14h1M14,14h1M16,14h1M17,14h1M18,14h1M21,14h1M24,14h1M25,14h1M27,14h1M28,14h1M30,14h1M31,14h1M33,14h1M36,14h1M0,15h1M1,15h1M3,15h1M4,15h1M5,15h1M8,15h1M9,15h1M10,15h1M12,15h1M16,15h1M19,15h1M20,15h1M21,15h1M22,15h1M23,15h1M24,15h1M27,15h1M29,15h1M31,15h1M32,15h1M35,15h1M0,16h1M1,16h1M2,16h1M6,16h1M7,16h1M8,16h1M9,16h1M10,16h1M11,16h1M13,16h1M14,16h1M15,16h1M17,16h1M18,16h1M19,16h1M24,16h1M25,16h1M26,16h1M29,16h1M30,16h1M31,16h1M32,16h1M34,16h1M35,16h1M36,16h1M1,17h1M2,17h1M4,17h1M8,17h1M11,17h1M14,17h1M18,17h1M19,17h1M21,17h1M22,17h1M24,17h1M25,17h1M28,17h1M29,17h1M31,17h1M34,17h1M0,18h1M2,18h1M4,18h1M6,18h1M8,18h1M10,18h1M12,18h1M13,18h1M14,18h1M18,18h1M22,18h1M27,18h1M28,18h1M29,18h1M32,18h1M33,18h1M34,18h1M35,18h1M36,18h1M3,19h1M7,19h1M8,19h1M9,19h1M11,19h1M12,19h1M14,19h1M15,19h1M16,19h1M21,19h1M22,19h1M24,19h1M26,19h1M27,19h1M29,19h1M31,19h1M32,19h1M36,19h1M1,20h1M2,20h1M6,20h1M7,20h1M9,20h1M12,20h1M13,20h1M18,20h1M19,20h1M21,20h1M22,20h1M23,20h1M25,20h1M26,20h1M27,20h1M29,20h1M30,20h1M31,20h1M32,20h1M33,20h1M34,20h1M35,20h1M2,21h1M4,21h1M8,21h1M10,21h1M11,21h1M13,21h1M17,21h1M19,21h1M22,21h1M23,21h1M31,21h1M33,21h1M0,22h1M2,22h1M3,22h1M4,22h1M6,22h1M7,22h1M8,22h1M15,22h1M17,22h1M18,22h1M19,22h1M20,22h1M24,22h1M25,22h1M27,22h1M34,22h1M35,22h1M36,22h1M0,23h1M1,23h1M4,23h1M8,23h1M9,23h1M15,23h1M16,23h1M18,23h1M23,23h1M26,23h1M29,23h1M31,23h1M0,24h1M1,24h1M4,24h1M6,24h1M7,24h1M9,24h1M12,24h1M13,24h1M14,24h1M15,24h1M17,24h1M19,24h1M20,24h1M23,24h1M24,24h1M25,24h1M26,24h1M29,24h1M30,24h1M32,24h1M33,24h1M34,24h1M35,24h1M0,25h1M1,25h1M2,25h1M5,25h1M9,25h1M10,25h1M12,25h1M14,25h1M15,25h1M16,25h1M18,25h1M20,25h1M24,25h1M28,25h1M31,25h1M34,25h1M0,26h1M3,26h1M6,26h1M9,26h1M11,26h1M12,26h1M13,26h1M14,26h1M15,26h1M17,26h1M22,26h1M25,26h1M26,26h1M27,26h1M28,26h1M30,26h1M34,26h1M36,26h1M0,27h1M2,27h1M8,27h1M9,27h1M13,27h1M14,27h1M17,27h1M18,27h1M20,27h1M21,27h1M22,27h1M23,27h1M26,27h1M27,27h1M29,27h1M31,27h1M35,27h1M36,27h1M0,28h1M2,28h1M4,28h1M5,28h1M6,28h1M7,28h1M10,28h1M12,28h1M13,28h1M15,28h1M17,28h1M18,28h1M20,28h1M21,28h1M23,28h1M24,28h1M25,28h1M26,28h1M28,28h1M29,28h1M30,28h1M31,28h1M32,28h1M33,28h1M34,28h1M35,28h1M8,29h1M9,29h1M11,29h1M13,29h1M15,29h1M16,29h1M17,29h1M18,29h1M22,29h1M23,29h1M26,29h1M27,29h1M28,29h1M32,29h1M35,29h1M0,30h1M1,30h1M2,30h1M3,30h1M4,30h1M5,30h1M6,30h1M10,30h1M15,30h1M16,30h1M17,30h1M19,30h1M20,30h1M21,30h1M22,30h1M28,30h1M30,30h1M32,30h1M33,30h1M35,30h1M36,30h1M0,31h1M6,31h1M9,31h1M12,31h1M13,31h1M15,31h1M16,31h1M17,31h1M18,31h1M19,31h1M20,31h1M21,31h1M22,31h1M26,31h1M28,31h1M32,31h1M35,31h1M0,32h1M2,32h1M3,32h1M4,32h1M6,32h1M8,32h1M9,32h1M10,32h1M11,32h1M12,32h1M13,32h1M16,32h1M17,32h1M19,32h1M20,32h1M24,32h1M25,32h1M26,32h1M27,32h1M28,32h1M29,32h1M30,32h1M31,32h1M32,32h1M34,32h1M35,32h1M36,32h1M0,33h1M2,33h1M3,33h1M4,33h1M6,33h1M8,33h1M9,33h1M10,33h1M11,33h1M12,33h1M15,33h1M18,33h1M23,33h1M24,33h1M25,33h1M30,33h1M32,33h1M33,33h1M34,33h1M0,34h1M2,34h1M3,34h1M4,34h1M6,34h1M8,34h1M11,34h1M13,34h1M14,34h1M16,34h1M20,34h1M21,34h1M22,34h1M26,34h1M28,34h1M29,34h1M31,34h1M36,34h1M0,35h1M6,35h1M10,35h1M13,35h1M15,35h1M16,35h1M17,35h1M18,35h1M19,35h1M22,35h1M23,35h1M26,35h1M27,35h1M28,35h1M29,35h1M30,35h1M31,35h1M32,35h1M36,35h1M0,36h1M1,36h1M2,36h1M3,36h1M4,36h1M5,36h1M6,36h1M9,36h1M11,36h1M12,36h1M14,36h1M17,36h1M18,36h1M23,36h1M25,36h1M26,36h1M30,36h1M31,36h1M32,36h1M33,36h1M34,36h1M35,36h1M36,36h1"/>
+	</g>
+</svg></div>
+        <h3>Instagram Oficial</h3>
+        <p>Conversa direta com pais, avós e educadores, bastidores e novidades do Codinho.</p>
+        <a class="qr-link" href="https://www.instagram.com/minimundodokikico/" target="_blank" rel="noopener">@minimundodokikico</a>
+      </article>
+    </div>
+
+    <div class="contato-bar">
+      <div>
+        <strong style="display:block;font-family:var(--titulo);font-size:1.15rem;color:#FFF8EE;">E-mail Institucional · Parcerias, Escolas, Imprensa &amp; Coprodução</strong>
+        <span style="font-size:.9rem;color:#D8CFC4;">Editorial do Kikico · Mini Mundo do Kikico (MMK) · Projeto <code>01#.COM</code> · Feito de família, para famílias.</span>
+      </div>
+      <a href="mailto:contato@kikico.com.br">✉️ contato@kikico.com.br</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape-web">
+  <p><a href="../">← Voltar à página inicial</a> · <a href="../escolas/">Para Escolas</a> · <a href="../sobre.html">Sobre o projeto</a> · <a href="../politica-de-privacidade.html">Política de privacidade</a></p>
+  <p style="font-size:.82rem;opacity:.85;">© 2026 Mini Mundo do Kikico · feito de família, para famílias · <a href="mailto:contato@kikico.com.br">contato@kikico.com.br</a></p>
+</footer>
+</body>
+</html>
