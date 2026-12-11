@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Histórias para Ouvir e Virar · Mini Mundo do Kikico</title>
+  <meta name="description" content="Livros-imagem do Mini Mundo do Kikico para virar página por página com calma, com texto opcional para o adulto e leitura em voz baixa.">
+  <meta name="theme-color" content="#FFF6EC">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://kikico.com.br/brincar/historias/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../estilo.css">
+  <link rel="stylesheet" href="../brincar.css">
+  <style>
+    .livros-grade {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .livro-card {
+      background: #FFFDF9;
+      border: 1.5px solid rgba(43, 29, 18, 0.12);
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(74, 53, 37, 0.07);
+    }
+    .livro-capa {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 16px;
+      background: #FAF6EE;
+    }
+    .livro-card h2 {
+      font-size: 1.15rem;
+      margin: 0;
+    }
+    .leitor {
+      display: none;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .leitor.ativo {
+      display: block;
+    }
+    .leitor-topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .leitor-palco {
+      background: #FAF6EE;
+      border: 2px solid rgba(43, 29, 18, 0.12);
+      border-radius: var(--raio);
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 12px 34px rgba(74, 53, 37, 0.09);
+    }
+    .leitor-palco img {
+      max-width: 100%;
+      max-height: 62vh;
+      width: auto;
+      height: auto;
+      border-radius: 16px;
+      display: block;
+      margin: 0 auto;
+    }
+    .leitor-controles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .leitor-controles .botao-grande {
+      min-width: 150px;
+    }
+    .leitor-progresso {
+      font-family: var(--titulo);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--texto-forte);
+    }
+    .leitor-texto-adulto {
+      margin-top: 16px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: #FFFDF9;
+      border: 1px dashed rgba(43, 29, 18, 0.22);
+      font-size: 1rem;
+      line-height: 1.6;
+      text-align: left;
+      display: none;
+    }
+    .leitor-texto-adulto.visivel {
+      display: block;
+    }
+    .fim-historia {
+      margin-top: 20px;
+      padding: 22px;
+      border-radius: 22px;
+      background: #E8F1E4;
+      text-align: center;
+      display: none;
+    }
+    .fim-historia.visivel {
+      display: block;
+    }
+    @media (max-width: 600px) {
+      .leitor-controles .botao-grande {
+        flex: 1 1 44%;
+        min-width: 0;
+      }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PHVJ25LKRX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PHVJ25LKRX');
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="brincar-topo">
+    <a class="marca" href="../index.html">
+      <img src="../../assets/avatar.webp" width="38" height="38" alt="">
+      <span>← Brincar</span>
+    </a>
+    <div class="brincar-acoes-pais">
+      <button type="button" class="pill-suave" id="btn-som" aria-pressed="false">Som suave ligado</button>
+      <button type="button" class="pill-suave" id="btn-calmo" aria-pressed="false">Modo calmo</button>
+      <a class="pill-suave" href="../../escolas/">Baixar PDFs</a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="brincar-main">
+    <section id="catalogo-livros">
+      <div class="brincar-cabeca">
+        <span class="tag-idade">Inspirado no StoryWeaver · Livro-imagem sem pressa</span>
+        <h1>Histórias para Ouvir e Virar</h1>
+        <p>Escolha um livro para ler junto. As páginas não correm sozinhas: a criança ou o adulto vira no próprio tempo.</p>
+      </div>
+
+      <div class="livros-grade">
+        <article class="livro-card">
+          <img class="livro-capa" src="paginas/vol01/p01.webp" alt="Capa de A Corrida sem Pressa" loading="lazy">
+          <h2>Vol. 1 · A Corrida sem Pressa</h2>
+          <button type="button" class="botao-grande" data-livro="vol01">Abrir livro</button>
+        </article>
+        <article class="livro-card">
+          <img class="livro-capa" src="paginas/vol02/p01.webp" alt="Capa de O Primeiro Dia na Escolinha" loading="lazy">
+          <h2>Vol. 2 · O Primeiro Dia na Escolinha</h2>
+          <button type="button" class="botao-grande" data-livro="vol02">Abrir livro</button>
+        </article>
+        <article class="livro-card">
+          <img class="livro-capa" src="paginas/vol03/p01.webp" alt="Capa de O Amigo do Dudu" loading="lazy">
+          <h2>Vol. 3 · O Amigo do Dudu</h2>
+          <button type="button" class="botao-grande" data-livro="vol03">Abrir livro</button>
+        </article>
+        <article class="livro-card">
+          <img class="livro-capa" src="paginas/vol04/p01.webp" alt="Capa do Livro de Cantigas do Mini Mundo" loading="lazy">
+          <h2>Vol. 4 · Livro de Cantigas</h2>
+          <button type="button" class="botao-grande" data-livro="vol04">Abrir livro</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="leitor" class="leitor" aria-label="Leitor de história">
+      <div class="leitor-topo">
+        <button type="button" class="pill-suave" id="btn-voltar-livros">← Outros livros</button>
+        <div class="brincar-acoes-pais">
+          <button type="button" class="pill-suave" id="btn-texto-adulto" aria-pressed="false">Texto para o adulto</button>
+          <button type="button" class="pill-suave" id="btn-ler-voz" aria-pressed="false">Ouvir página</button>
+        </div>
+      </div>
+
+      <div class="leitor-palco">
+        <img id="pagina-img" src="paginas/vol01/p01.webp" alt="Página da história">
+        <div id="texto-adulto" class="leitor-texto-adulto" aria-live="polite"></div>
+      </div>
+
+      <div class="leitor-controles">
+        <button type="button" class="botao-grande secundario" id="btn-ant">← Anterior</button>
+        <span class="leitor-progresso" id="progresso">Página 1 de 20</span>
+        <button type="button" class="botao-grande" id="btn-prox">Próxima →</button>
+      </div>
+
+      <div id="fim-historia" class="fim-historia">
+        <h2>Fim da história!</h2>
+        <p>Que tal fechar a tela agora ou escolher uma brincadeira para fazer no chão da sala?</p>
+        <div class="botoes botoes-centro">
+          <a class="botao-grande" href="../fora-da-tela/">Brincar fora da tela</a>
+          <button type="button" class="botao-grande secundario" id="btn-recomecar">Ler de novo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../som-calmo.js"></script>
+  <script>
+    (function () {
+      var TOTAL = 20;
+      var livroAtual = null;
+      var paginaAtual = 1;
+      var textos = null;
+      var mostrarTexto = false;
+
+      var catalogo = document.getElementById("catalogo-livros");
+      var leitor = document.getElementById("leitor");
+      var img = document.getElementById("pagina-img");
+      var progresso = document.getElementById("progresso");
+      var btnAnt = document.getElementById("btn-ant");
+      var btnProx = document.getElementById("btn-prox");
+      var btnVoltar = document.getElementById("btn-voltar-livros");
+      var btnTexto = document.getElementById("btn-texto-adulto");
+      var btnVoz = document.getElementById("btn-ler-voz");
+      var boxTexto = document.getElementById("texto-adulto");
+      var fimBox = document.getElementById("fim-historia");
+      var btnRecomecar = document.getElementById("btn-recomecar");
+
+      fetch("textos.json")
+        .then(function (r) { return r.json(); })
+        .then(function (dados) { textos = dados; atualizarTexto(); })
+        .catch(function () {});
+
+      function pad(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function pararVoz() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        btnVoz.setAttribute("aria-pressed", "false");
+        btnVoz.textContent = "Ouvir página";
+      }
+
+      function atualizarTexto() {
+        if (!livroAtual || !textos || !textos[livroAtual]) {
+          boxTexto.textContent = "";
+          return;
+        }
+        var t = textos[livroAtual].paginas[paginaAtual - 1] || "";
+        boxTexto.textContent = t || "Página ilustrada — convide a criança a contar o que está vendo na imagem.";
+      }
+
+      function renderizar() {
+        if (!livroAtual) return;
+        pararVoz();
+        img.src = "paginas/" + livroAtual + "/p" + pad(paginaAtual) + ".webp";
+        img.alt = "Página " + paginaAtual + " de " + TOTAL;
+        progresso.textContent = "Página " + paginaAtual + " de " + TOTAL;
+        btnAnt.disabled = paginaAtual <= 1;
+        btnProx.disabled = paginaAtual >= TOTAL;
+        fimBox.classList.toggle("visivel", paginaAtual === TOTAL);
+        atualizarTexto();
+        if (paginaAtual === TOTAL && window.SomCalmo) {
+          window.SomCalmo.sinoSuave();
+        }
+      }
+
+      function abrirLivro(slug) {
+        livroAtual = slug;
+        paginaAtual = 1;
+        catalogo.style.display = "none";
+        leitor.classList.add("ativo");
+        if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+        renderizar();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll("[data-livro]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          abrirLivro(btn.getAttribute("data-livro"));
+        });
+      });
+
+      btnVoltar.addEventListener("click", function () {
+        pararVoz();
+        leitor.classList.remove("ativo");
+        catalogo.style.display = "";
+        livroAtual = null;
+      });
+
+      btnAnt.addEventListener("click", function () {
+        if (paginaAtual > 1) {
+          paginaAtual--;
+          if (window.SomCalmo) window.SomCalmo.notaIndice(1);
+          renderizar();
+        }
+      });
+
+      btnProx.addEventListener("click", function () {
+        if (paginaAtual < TOTAL) {
+          paginaAtual++;
+          if (window.SomCalmo) window.SomCalmo.notaIndice(3);
+          renderizar();
+        }
+      });
+
+      btnRecomecar.addEventListener("click", function () {
+        paginaAtual = 1;
+        renderizar();
+      });
+
+      btnTexto.addEventListener("click", function () {
+        mostrarTexto = !mostrarTexto;
+        btnTexto.setAttribute("aria-pressed", mostrarTexto ? "true" : "false");
+        boxTexto.classList.toggle("visivel", mostrarTexto);
+      });
+
+      btnVoz.addEventListener("click", function () {
+        if (!("speechSynthesis" in window)) return;
+        if (window.speechSynthesis.speaking) {
+          pararVoz();
+          return;
+        }
+        var texto = (textos && textos[livroAtual] && textos[livroAtual].paginas[paginaAtual - 1]) || "";
+        if (!texto) texto = "Observe a imagem com calma e conte o que o Kikico está fazendo.";
+        var fala = new SpeechSynthesisUtterance(texto);
+        fala.lang = "pt-BR";
+        fala.rate = 0.88;
+        fala.pitch = 1.0;
+        fala.onend = pararVoz;
+        btnVoz.setAttribute("aria-pressed", "true");
+        btnVoz.textContent = "Pausar leitura";
+        window.speechSynthesis.speak(fala);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (!livroAtual) return;
+        if (e.key === "ArrowRight") btnProx.click();
+        if (e.key === "ArrowLeft") btnAnt.click();
+      });
+    })();
+  </script>
+</body>
+</html>

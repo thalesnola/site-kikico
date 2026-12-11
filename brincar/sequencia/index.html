@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Qual vem primeiro? (1, 2, 3) · Mini Mundo do Kikico</title>
+  <meta name="description" content="Organize três cenas do cotidiano em começo, meio e fim, sem pressa e sem erro punitivo.">
+  <meta name="theme-color" content="#FFF6EC">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://kikico.com.br/brincar/sequencia/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../estilo.css">
+  <link rel="stylesheet" href="../brincar.css">
+  <style>
+    .seq-topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .slots-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .slot-caixa {
+      min-height: 150px;
+      border-radius: 24px;
+      border: 2.5px dashed rgba(43, 29, 18, 0.25);
+      background: #FAF6EE;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .slot-caixa.preenchido {
+      border-style: solid;
+      border-color: var(--botao);
+      background: #FFFDF9;
+    }
+    .slot-num {
+      font-family: var(--titulo);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--botao);
+      margin-bottom: 6px;
+    }
+    .bandeja-cenas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .cena-btn {
+      min-height: 130px;
+      padding: 16px 12px;
+      border-radius: 24px;
+      border: 2px solid rgba(43, 29, 18, 0.14);
+      background: #FFFDF9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      font-family: var(--titulo);
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--texto-forte);
+      box-shadow: 0 6px 18px rgba(74, 53, 37, 0.08);
+    }
+    .cena-btn[disabled] {
+      opacity: 0.38;
+      cursor: default;
+      box-shadow: none;
+    }
+    .cena-emoji {
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+    .retorno-calmo {
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 22px;
+      text-align: center;
+      display: none;
+    }
+    .retorno-calmo.ok {
+      display: block;
+      background: #E8F1E4;
+    }
+    .retorno-calmo.tente {
+      display: block;
+      background: #FBEBDD;
+    }
+    @media (max-width: 620px) {
+      .slots-3, .bandeja-cenas {
+        grid-template-columns: 1fr;
+      }
+      .slot-caixa, .cena-btn {
+        min-height: 100px;
+      }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PHVJ25LKRX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PHVJ25LKRX');
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="brincar-topo">
+    <a class="marca" href="../index.html">
+      <img src="../../assets/avatar.webp" width="38" height="38" alt="">
+      <span>← Brincar</span>
+    </a>
+    <div class="brincar-acoes-pais">
+      <button type="button" class="pill-suave" id="btn-som" aria-pressed="false">Som suave ligado</button>
+      <button type="button" class="pill-suave" id="btn-calmo" aria-pressed="false">Modo calmo</button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="brincar-main">
+    <section class="brincar-cabeca">
+      <span class="tag-idade">Inspirado no ScratchJr · Começo, meio e fim</span>
+      <h1>Qual vem primeiro?</h1>
+      <p>Toque nas três cenas abaixo na ordem em que elas acontecem: primeiro o <strong>1</strong>, depois o <strong>2</strong>, depois o <strong>3</strong>.</p>
+    </section>
+
+    <div class="seq-topo">
+      <h2 id="titulo-historia" style="margin:0;font-size:1.35rem;"></h2>
+      <button type="button" class="pill-suave" id="btn-limpar-seq">Recomeçar esta</button>
+    </div>
+
+    <div class="slots-3" id="slots" aria-label="Ordem da história"></div>
+    <div class="bandeja-cenas" id="bandeja" aria-label="Cenas para escolher"></div>
+    <div class="retorno-calmo" id="retorno" aria-live="polite"></div>
+  </main>
+
+  <script src="../som-calmo.js"></script>
+  <script>
+    (function () {
+      var HISTORIAS = [
+        {
+          titulo: "Passeio com a Nina",
+          conversa: "Para conversar: o que a gente precisa fazer antes de sair de casa?",
+          cenas: [
+            { id: 1, emoji: "👟", texto: "Calçar o tênis" },
+            { id: 2, emoji: "🐕", texto: "Passear devagar com a Nina" },
+            { id: 3, emoji: "💧", texto: "Beber água na volta" }
+          ]
+        },
+        {
+          titulo: "A Corrida sem Pressa",
+          conversa: "Para conversar: o mais importante é chegar primeiro ou ir junto com os amigos?",
+          cenas: [
+            { id: 1, emoji: "🚩", texto: "Esperar na largada" },
+            { id: 2, emoji: "🏃", texto: "Correr no próprio ritmo" },
+            { id: 3, emoji: "🤗", texto: "Abraçar os amigos" }
+          ]
+        },
+        {
+          titulo: "Hora de Dormir",
+          conversa: "Para conversar: qual história você quer ouvir antes de fechar os olhos hoje?",
+          cenas: [
+            { id: 1, emoji: "🧸", texto: "Guardar os brinquedos" },
+            { id: 2, emoji: "📖", texto: "Ouvir uma história" },
+            { id: 3, emoji: "🌙", texto: "Dormir calminho" }
+          ]
+        },
+        {
+          titulo: "Pintar com Giz",
+          conversa: "Para conversar: o que você gostaria de desenhar no papel agora?",
+          cenas: [
+            { id: 1, emoji: "📄", texto: "Pegar o papel creme" },
+            { id: 2, emoji: "🖍️", texto: "Desenhar com giz" },
+            { id: 3, emoji: "🖼️", texto: "Mostrar para a família" }
+          ]
+        }
+      ];
+
+      var idxHistoria = 0;
+      var escolhidas = [null, null, null];
+      var ordemBandeja = [];
+
+      var tituloEl = document.getElementById("titulo-historia");
+      var slotsEl = document.getElementById("slots");
+      var bandejaEl = document.getElementById("bandeja");
+      var retornoEl = document.getElementById("retorno");
+
+      function embaralhar(arr) {
+        var copia = arr.slice();
+        for (var i = copia.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copia[i]; copia[i] = copia[j]; copia[j] = tmp;
+        }
+        if (copia[0].id === 1 && copia[1].id === 2 && copia[2].id === 3) {
+          var t = copia[0]; copia[0] = copia[2]; copia[2] = t;
+        }
+        return copia;
+      }
+
+      function iniciarHistoria(idx) {
+        idxHistoria = idx % HISTORIAS.length;
+        escolhidas = [null, null, null];
+        ordemBandeja = embaralhar(HISTORIAS[idxHistoria].cenas);
+        retornoEl.className = "retorno-calmo";
+        retornoEl.innerHTML = "";
+        renderizar();
+      }
+
+      function verificar() {
+        if (escolhidas.some(function (c) { return !c; })) {
+          retornoEl.className = "retorno-calmo";
+          retornoEl.innerHTML = "";
+          return;
+        }
+        var certa = escolhidas[0].id === 1 && escolhidas[1].id === 2 && escolhidas[2].id === 3;
+        if (certa) {
+          if (window.SomCalmo) window.SomCalmo.sinoSuave();
+          retornoEl.className = "retorno-calmo ok";
+          retornoEl.innerHTML =
+            "<h3 style='margin:0 0 8px;'>Muito bem! Começo, meio e fim!</h3>" +
+            "<p style='margin:0 0 14px;'>" + HISTORIAS[idxHistoria].conversa + "</p>" +
+            "<button type='button' class='botao-grande' id='btn-prox-hist'>Próxima história →</button>";
+          document.getElementById("btn-prox-hist").addEventListener("click", function () {
+            iniciarHistoria(idxHistoria + 1);
+          });
+        } else {
+          retornoEl.className = "retorno-calmo tente";
+          retornoEl.innerHTML = "<p style='margin:0;'>Quase! Toque em um quadro acima para tirar e tentar outra ordem.</p>";
+        }
+      }
+
+      function renderizar() {
+        var h = HISTORIAS[idxHistoria];
+        tituloEl.textContent = (idxHistoria + 1) + " de " + HISTORIAS.length + " · " + h.titulo;
+        var nomes = ["1 · Começo", "2 · Meio", "3 · Fim"];
+
+        slotsEl.innerHTML = "";
+        escolhidas.forEach(function (cena, i) {
+          var div = document.createElement("button");
+          div.type = "button";
+          div.className = "slot-caixa" + (cena ? " preenchido" : "");
+          div.innerHTML = cena
+            ? "<span class='slot-num'>" + nomes[i] + "</span><span class='cena-emoji'>" + cena.emoji + "</span><span>" + cena.texto + "</span>"
+            : "<span class='slot-num'>" + nomes[i] + "</span><span style='color:#6B5340;'>Toque abaixo</span>";
+          div.addEventListener("click", function () {
+            if (!escolhidas[i]) return;
+            escolhidas[i] = null;
+            if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+            renderizar();
+          });
+          slotsEl.appendChild(div);
+        });
+
+        bandejaEl.innerHTML = "";
+        ordemBandeja.forEach(function (cena) {
+          var jaUsada = escolhidas.some(function (e) { return e && e.id === cena.id; });
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cena-btn";
+          btn.disabled = jaUsada;
+          btn.innerHTML = "<span class='cena-emoji'>" + cena.emoji + "</span><span>" + cena.texto + "</span>";
+          btn.addEventListener("click", function () {
+            var vaga = escolhidas.indexOf(null);
+            if (vaga === -1) return;
+            escolhidas[vaga] = cena;
+            if (window.SomCalmo) window.SomCalmo.notaIndice(vaga + 1);
+            renderizar();
+          });
+          bandejaEl.appendChild(btn);
+        });
+
+        verificar();
+      }
+
+      document.getElementById("btn-limpar-seq").addEventListener("click", function () {
+        escolhidas = [null, null, null];
+        if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+        renderizar();
+      });
+
+      iniciarHistoria(0);
+    })();
+  </script>
+</body>
+</html>

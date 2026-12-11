@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mapa da Vila do Kikico · Mini Mundo do Kikico</title>
+  <meta name="description" content="Explore os cantinhos do Mini Mundo do Kikico: Sala dos Puffs, Vila dos Sonhos, Cantinho do ABC, Céu da Noite e Estação do Codinho.">
+  <meta name="theme-color" content="#FFF6EC">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://kikico.com.br/brincar/vila/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../estilo.css">
+  <link rel="stylesheet" href="../brincar.css">
+  <style>
+    .mapa-grade {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .lugar-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 24px;
+      border: 2px solid rgba(43, 29, 18, 0.12);
+      background: #FFFDF9;
+      cursor: pointer;
+      font-family: var(--titulo);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--texto-forte);
+      box-shadow: 0 8px 20px rgba(74, 53, 37, 0.07);
+      transition: transform 0.2s var(--lento), border-color 0.2s var(--lento);
+    }
+    .lugar-btn:hover {
+      transform: translateY(-2px);
+    }
+    .lugar-btn[aria-pressed="true"] {
+      border-color: var(--botao);
+      background: #FBEBDD;
+    }
+    .lugar-btn img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+    .lugar-detalhe {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .lugar-detalhe h2 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    .lugar-curiosidade {
+      background: #FFFDF9;
+      border-left: 4px solid var(--botao);
+      padding: 14px 18px;
+      border-radius: 14px;
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PHVJ25LKRX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PHVJ25LKRX');
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="brincar-topo">
+    <a class="marca" href="../index.html">
+      <img src="../../assets/avatar.webp" width="38" height="38" alt="">
+      <span>← Brincar</span>
+    </a>
+    <div class="brincar-acoes-pais">
+      <button type="button" class="pill-suave" id="btn-som" aria-pressed="false">Som suave ligado</button>
+      <button type="button" class="pill-suave" id="btn-calmo" aria-pressed="false">Modo calmo</button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="brincar-main">
+    <section class="brincar-cabeca">
+      <span class="tag-idade">Inspirado no NASA Space Place e World Geography Games</span>
+      <h1>Mapa da Vila do Kikico</h1>
+      <p>Toque em um cantinho do Mini Mundo para ouvir uma nota calma e descobrir o que acontece por lá.</p>
+    </section>
+
+    <section class="mapa-grade" id="lugares" aria-label="Lugares da Vila"></section>
+
+    <section class="caixa-papel lugar-detalhe" id="detalhe" aria-live="polite"></section>
+  </main>
+
+  <script src="../som-calmo.js"></script>
+  <script>
+    (function () {
+      var LUGARES = [
+        {
+          id: "sala",
+          nome: "Sala dos Puffs",
+          img: "../../assets/sala-960.webp",
+          nota: 0,
+          resumo: "É aqui que o Kikico, a Nina e o Tião descansam entre uma brincadeira e outra.",
+          curiosidade: "Por quê, Papai? Por que os puffs têm letras? Porque cada um guarda uma letra do nome K-I-K-I-C-O e toca uma nota suave!",
+          offline: "Empilhe almofadas no chão da sala para montar um cantinho de leitura.",
+          link: "../../series/mini-mundos-familia.html",
+          linkTexto: "Ver episódios da família"
+        },
+        {
+          id: "vila",
+          nome: "Vila dos Sonhos",
+          img: "../../editorial/img/turma-vila.jpg",
+          nota: 1,
+          resumo: "A cidade tranquila onde caminhões de lixo, guinchos e carros passeiam sem buzinar.",
+          curiosidade: "Por quê, Papai? Por que ninguém corre na Vila? Porque quando a gente vai devagar, consegue ver os amigos no caminho.",
+          offline: "Use fita crepe no chão para fazer uma estrada calma para os carrinhos.",
+          link: "../../series/vila-dos-sonhos.html",
+          linkTexto: "Explorar Vila dos Sonhos"
+        },
+        {
+          id: "abc",
+          nome: "Cantinho do ABC",
+          img: "../../assets/abc-960.webp",
+          nota: 2,
+          resumo: "Onde cada letra apresenta uma virtude simples: A de Amizade, P de Paciência, G de Gratidão.",
+          curiosidade: "Por quê, Papai? O que é paciência? É saber esperar a nossa vez sem ficar bravo, como esperar o pão assar.",
+          offline: "Escolha uma letra do dia e procure 2 coisas na cozinha que começam com ela.",
+          link: "../../series/abecedario-virtudes.html",
+          linkTexto: "Conhecer o Abecedário"
+        },
+        {
+          id: "calma",
+          nome: "Jardim da Calma",
+          img: "../../assets/calma-960.webp",
+          nota: 3,
+          resumo: "O lugar para respirar fundo quando o dia foi corrido ou quando bate o cansaço.",
+          curiosidade: "Por quê, Papai? Por que respirar devagar ajuda? Porque o coração também aprende a ir mais devagar quando a gente solta o ar.",
+          offline: "Cheire uma flor imaginária por 4 segundos e sopre uma velinha por 6 segundos.",
+          link: "../../index.html#pausa",
+          linkTexto: "Ir para a Pausa dos Pais"
+        },
+        {
+          id: "noite",
+          nome: "Céu da Noite",
+          img: "../../assets/noite-960.webp",
+          nota: 4,
+          resumo: "Quando o céu escurece e chegam as histórias calmas para preparar o sono.",
+          curiosidade: "Por quê, Papai? Para onde vai o sol de noite? Ele não some: está iluminando o outro lado da Terra enquanto a gente descansa.",
+          offline: "Apague a luz forte e leia uma página do livro antes de fechar os olhos.",
+          link: "../../series/noite-de-historias.html",
+          linkTexto: "Ver Noite de Histórias"
+        },
+        {
+          id: "codinho",
+          nome: "Estação do Codinho",
+          img: "../../editorial/img/codinho-piloto.jpg",
+          nota: 5,
+          resumo: "O cantinho onde a criança descobre que pequenas ordens viram caminhos.",
+          curiosidade: "Por quê, Papai? Como o robozinho sabe para onde ir? Ele segue um passo de cada vez, na ordem que a gente escolhe.",
+          offline: "Brinque de 'robô obediente': um dá um passo por vez e o outro segue.",
+          link: "../codinho/",
+          linkTexto: "Brincar com o Codinho"
+        }
+      ];
+
+      var atual = LUGARES[0].id;
+      var lugaresEl = document.getElementById("lugares");
+      var detalheEl = document.getElementById("detalhe");
+
+      function renderizar() {
+        lugaresEl.innerHTML = "";
+        LUGARES.forEach(function (l) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "lugar-btn";
+          btn.setAttribute("aria-pressed", l.id === atual ? "true" : "false");
+          btn.innerHTML = "<img src='" + l.img + "' alt='' loading='lazy'><span>" + l.nome + "</span>";
+          btn.addEventListener("click", function () {
+            atual = l.id;
+            if (window.SomCalmo) window.SomCalmo.notaIndice(l.nota);
+            renderizar();
+          });
+          lugaresEl.appendChild(btn);
+        });
+
+        var sel = LUGARES.find(function (l) { return l.id === atual; }) || LUGARES[0];
+        detalheEl.innerHTML =
+          "<h2>" + sel.nome + "</h2>" +
+          "<p style='margin:0;'>" + sel.resumo + "</p>" +
+          "<div class='lugar-curiosidade'><strong>" + sel.curiosidade.split("?")[0] + "?</strong>" + sel.curiosidade.split("?").slice(1).join("?") + "</div>" +
+          "<p style='margin:0;'><strong>Para fazer fora da tela:</strong> " + sel.offline + "</p>" +
+          "<div><a class='botao-grande' href='" + sel.link + "'>" + sel.linkTexto + "</a></div>";
+      }
+
+      renderizar();
+    })();
+  </script>
+</body>
+</html>

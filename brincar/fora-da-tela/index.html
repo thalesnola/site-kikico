@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brincadeiras Fora da Tela · Mini Mundo do Kikico</title>
+  <meta name="description" content="Doze missões práticas para fazer no chão da sala com papelão, giz e objetos de casa, ligadas aos episódios do Mini Mundo do Kikico.">
+  <meta name="theme-color" content="#FFF6EC">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://kikico.com.br/brincar/fora-da-tela/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../estilo.css">
+  <link rel="stylesheet" href="../brincar.css">
+  <style>
+    .filtros {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .filtros-grupo {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .placar-missoes {
+      font-family: var(--titulo);
+      font-weight: 600;
+      color: var(--texto-forte);
+      background: #E8F1E4;
+      padding: 8px 16px;
+      border-radius: 99px;
+    }
+    .missoes-grade {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .missao-card {
+      background: #FFFDF9;
+      border: 1.5px solid rgba(43, 29, 18, 0.12);
+      border-radius: var(--raio);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      break-inside: avoid;
+      box-shadow: 0 8px 24px rgba(74, 53, 37, 0.07);
+    }
+    .missao-card.feita {
+      background: #F3F8F1;
+      border-color: #7FA876;
+    }
+    .missao-topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .missao-idade {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #FBEBDD;
+      color: var(--botao);
+    }
+    .missao-card h2 {
+      font-size: 1.22rem;
+      margin: 8px 0 4px;
+    }
+    .missao-materiais {
+      font-size: 0.9rem;
+      color: #6B5340;
+      margin: 0 0 8px;
+    }
+    .missao-passos {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.95rem;
+    }
+    .missao-passos li + li {
+      margin-top: 4px;
+    }
+    .missao-rodape {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    @media print {
+      .missoes-grade {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .missao-card {
+        box-shadow: none;
+        border: 1px solid #999;
+      }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PHVJ25LKRX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PHVJ25LKRX');
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="brincar-topo">
+    <a class="marca" href="../index.html">
+      <img src="../../assets/avatar.webp" width="38" height="38" alt="">
+      <span>← Brincar</span>
+    </a>
+    <div class="brincar-acoes-pais">
+      <button type="button" class="pill-suave" id="btn-imprimir">Imprimir fichas A4</button>
+      <a class="pill-suave" href="../../index.html">Área dos pais</a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="brincar-main">
+    <section class="brincar-cabeca">
+      <span class="tag-idade">Inspirado no DIY.org · Da tela para o chão da sala</span>
+      <h1>Brincadeiras Fora da Tela</h1>
+      <p>Escolha uma missão para fazer com materiais de casa. Não precisa enviar foto nem criar conta — o registro fica só no seu aparelho.</p>
+    </section>
+
+    <div class="filtros nao-imprime">
+      <div class="filtros-grupo" role="group" aria-label="Filtrar por idade">
+        <button type="button" class="pill-suave" data-filtro="todas" aria-pressed="true">Todas as idades</button>
+        <button type="button" class="pill-suave" data-filtro="1-2" aria-pressed="false">1–2 anos</button>
+        <button type="button" class="pill-suave" data-filtro="3-4" aria-pressed="false">3–4 anos</button>
+        <button type="button" class="pill-suave" data-filtro="5" aria-pressed="false">5 anos</button>
+      </div>
+      <div class="placar-missoes" id="placar">0 de 12 feitas</div>
+    </div>
+
+    <section id="grade-missoes" class="missoes-grade" aria-label="Lista de missões offline"></section>
+  </main>
+
+  <script src="../som-calmo.js"></script>
+  <script>
+    (function () {
+      var MISSOES = [
+        { id: "m1", idade: "1-2", label: "1–2 anos", icone: "📦", titulo: "Garagem do Vô Tião", serie: "Mini Mundo (MMK)", materiais: "1 caixa de papelão + 2 carrinhos", passos: ["Corte uma portinha na caixa junto com o adulto.", "Estacione o carrinho dentro devagar.", "Fale as cores dos carros em voz calma."] },
+        { id: "m2", idade: "1-2", label: "1–2 anos", icone: "🎀", titulo: "Caça às cores da Nina", serie: "Mini Mundo (MMK)", materiais: "3 objetos da mesma cor pela casa", passos: ["Escolha uma cor (ex.: lilás do laço da Nina).", "Caminhem pela sala procurando 3 objetos.", "Coloquem todos juntos em cima de uma almofada."] },
+        { id: "m3", idade: "1-2", label: "1–2 anos", icone: "🥁", titulo: "Tambor de pote e colher", serie: "Canções do Mini Mundo", materiais: "1 pote plástico + 1 colher de pau", passos: ["Bata devagar: tum... tum... tum...", "Peça para a criança repetir o ritmo lento.", "Termine cobrindo o pote com um paninho (hora do silêncio)."] },
+        { id: "m4", idade: "1-2", label: "1–2 anos", icone: "⛵", titulo: "Barquinho da Canoa Mansa", serie: "Cantigas (Escolas)", materiais: "1 folha de papel + 1 bacia com pouca água", passos: ["Dobre um barquinho simples com a criança.", "Coloque na bacia e sopre bem devagarinho.", "Observe o barquinho navegar sem pressa."] },
+        { id: "m5", idade: "3-4", label: "3–4 anos", icone: "🛣️", titulo: "Estrada de fita no chão", serie: "Vila dos Sonhos (KV)", materiais: "Fita crepe + brinquedos de roda", passos: ["Cole duas linhas paralelas no chão da sala.", "Guie o caminhão sem sair da pista.", "Crie uma parada para o descanso."] },
+        { id: "m6", idade: "3-4", label: "3–4 anos", icone: "🌿", titulo: "Álbum de folhas do quintal", serie: "Abecedário das Virtudes", materiais: "Folhas caídas no chão + 1 folha de papel", passos: ["Recolha 4 folhas de formatos diferentes.", "Passe giz de cera deitado por cima da folha.", "Veja os risquinhos aparecerem no papel."] },
+        { id: "m7", idade: "3-4", label: "3–4 anos", icone: "🌙", titulo: "Tenda calma de lençol", serie: "Noite de Histórias", materiais: "1 lençol + 2 cadeiras + almofadas", passos: ["Estenda o lençol entre duas cadeiras.", "Entre com um livro de papel e uma lanterna fraca.", "Conte uma história curta de começo, meio e fim."] },
+        { id: "m8", idade: "3-4", label: "3–4 anos", icone: "🧦", titulo: "Parear meias da turma", serie: "Mini Mundo (MMK)", materiais: "4 pares de meias limpas", passos: ["Misture as meias em cima do tapete.", "Encontre os pares iguais por tamanho e cor.", "Dobre cada par como uma bolinha macia."] },
+        { id: "m9", idade: "5", label: "5 anos", icone: "🗺️", titulo: "Mapa do quarto em papel", serie: "Viagens do Kikico", materiais: "Papel A4 + giz de cera", passos: ["Desenhe onde fica a cama, a janela e a porta.", "Esconda um brinquedo em um ponto do quarto.", "Marque um X no mapa para outro familiar achar."] },
+        { id: "m10", idade: "5", label: "5 anos", icone: "🎭", titulo: "Teatro de sombras na parede", serie: "Noite de Histórias", materiais: "Lanterna do celular + mãos ou recorte", passos: ["Apague a luz do quarto e ligue a lanterna na parede.", "Faça formas de cachorro (Tião/Nina) com as mãos.", "Invente um diálogo curto antes de dormir."] },
+        { id: "m11", idade: "5", label: "5 anos", icone: "🧩", titulo: "Trilha de passos do Codinho", serie: "Codinho", materiais: "6 folhas de papel no chão", passos: ["Monte uma trilha reta ou em L com as folhas.", "Dê comandos em voz alta: 'dois passos à frente, vira'.", "Troquem de papel: a criança guia o adulto."] },
+        { id: "m12", idade: "5", label: "5 anos", icone: "💌", titulo: "Cartão de gratidão para os avós", serie: "Abecedário das Virtudes", materiais: "Papel dobrado ao meio + lápis de cor", passos: ["Desenhe algo bom que aconteceu na semana.", "O adulto escreve uma frase ditada pela criança.", "Entregue pessoalmente ou mostre na próxima visita."] }
+      ];
+
+      var feitas = {};
+      try {
+        feitas = JSON.parse(localStorage.getItem("kikico-missoes-feitas") || "{}");
+      } catch (e) {}
+
+      var filtroAtual = "todas";
+      var grade = document.getElementById("grade-missoes");
+      var placar = document.getElementById("placar");
+
+      function salvar() {
+        try {
+          localStorage.setItem("kikico-missoes-feitas", JSON.stringify(feitas));
+        } catch (e) {}
+      }
+
+      function atualizarPlacar() {
+        var totalFeitas = MISSOES.filter(function (m) { return !!feitas[m.id]; }).length;
+        placar.textContent = totalFeitas + " de " + MISSOES.length + " feitas";
+      }
+
+      function renderizar() {
+        grade.innerHTML = "";
+        var lista = MISSOES.filter(function (m) {
+          return filtroAtual === "todas" || m.idade === filtroAtual;
+        });
+        lista.forEach(function (m) {
+          var card = document.createElement("article");
+          var estaFeita = !!feitas[m.id];
+          card.className = "missao-card" + (estaFeita ? " feita" : "");
+
+          var passosHtml = m.passos.map(function (p) { return "<li>" + p + "</li>"; }).join("");
+          card.innerHTML =
+            "<div>" +
+              "<div class='missao-topo'>" +
+                "<span style='font-size:1.8rem;'>" + m.icone + "</span>" +
+                "<span class='missao-idade'>" + m.label + "</span>" +
+              "</div>" +
+              "<h2>" + m.titulo + "</h2>" +
+              "<p class='missao-materiais'><strong>Precisa de:</strong> " + m.materiais + "</p>" +
+              "<ol class='missao-passos'>" + passosHtml + "</ol>" +
+            "</div>" +
+            "<div class='missao-rodape nao-imprime'>" +
+              "<span style='font-size:0.82rem;color:#6B5340;font-weight:700;'>" + m.serie + "</span>" +
+              "<button type='button' class='pill-suave' data-id='" + m.id + "' aria-pressed='" + (estaFeita ? "true" : "false") + "'>" +
+                (estaFeita ? "✓ Já fizemos!" : "Marcar como feita") +
+              "</button>" +
+            "</div>";
+
+          grade.appendChild(card);
+        });
+        atualizarPlacar();
+      }
+
+      grade.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-id]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-id");
+        feitas[id] = !feitas[id];
+        salvar();
+        if (feitas[id] && window.SomCalmo) {
+          window.SomCalmo.sinoSuave();
+        } else if (window.SomCalmo) {
+          window.SomCalmo.cliqueSuave();
+        }
+        renderizar();
+      });
+
+      document.querySelectorAll("[data-filtro]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filtroAtual = btn.getAttribute("data-filtro");
+          document.querySelectorAll("[data-filtro]").forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+          renderizar();
+        });
+      });
+
+      document.getElementById("btn-imprimir").addEventListener("click", function () {
+        window.print();
+      });
+
+      renderizar();
+    })();
+  </script>
+</body>
+</html>

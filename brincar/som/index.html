@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Giz Musical do Kikico · Mini Mundo do Kikico</title>
+  <meta name="description" content="Desenhe com giz de cera no papel creme e ouça seus traços virarem notas musicais suaves na escala do Mini Mundo do Kikico.">
+  <meta name="theme-color" content="#FFF6EC">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://kikico.com.br/brincar/som/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../estilo.css">
+  <link rel="stylesheet" href="../brincar.css">
+  <style>
+    .palco-giz {
+      position: relative;
+      background: #FAF6EE;
+      border: 2px solid rgba(43, 29, 18, 0.14);
+      border-radius: var(--raio);
+      overflow: hidden;
+      box-shadow: 0 12px 34px rgba(74, 53, 37, 0.09);
+      touch-action: none;
+    }
+    #quadro-giz {
+      display: block;
+      width: 100%;
+      height: 360px;
+      cursor: crosshair;
+    }
+    .linha-tempo {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: rgba(169, 67, 13, 0.45);
+      pointer-events: none;
+      display: none;
+    }
+    .barra-giz {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .cores-giz {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cor-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 4px solid #FFFDF9;
+      box-shadow: 0 4px 12px rgba(43, 29, 18, 0.16);
+      cursor: pointer;
+      transition: transform 0.16s var(--lento);
+    }
+    .cor-btn[aria-pressed="true"] {
+      transform: scale(1.12);
+      outline: 3px solid var(--texto-forte);
+    }
+    .turma-sons {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    .pad-bicho {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-height: 110px;
+      padding: 14px;
+      border-radius: 22px;
+      border: 1.5px solid rgba(43, 29, 18, 0.12);
+      background: #FFFDF9;
+      font-family: var(--titulo);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--texto-forte);
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(74, 53, 37, 0.07);
+      transition: transform 0.16s var(--mola);
+    }
+    .pad-bicho:active {
+      transform: scale(0.96);
+    }
+    .pad-bicho img {
+      height: 58px;
+      width: auto;
+      object-fit: contain;
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PHVJ25LKRX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PHVJ25LKRX');
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="brincar-topo">
+    <a class="marca" href="../index.html">
+      <img src="../../assets/avatar.webp" width="38" height="38" alt="">
+      <span>← Brincar</span>
+    </a>
+    <div class="brincar-acoes-pais">
+      <button type="button" class="pill-suave" id="btn-som" aria-pressed="false">Som suave ligado</button>
+      <button type="button" class="pill-suave" id="btn-calmo" aria-pressed="false">Modo calmo</button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="brincar-main">
+    <section class="brincar-cabeca">
+      <span class="tag-idade">Inspirado no Chrome Music Lab · Giz e som suave</span>
+      <h1>Giz Musical do Kikico</h1>
+      <p>Passe o dedo ou o mouse no papel creme para desenhar. Cada altura toca uma nota calma; depois, toque em <strong>Ouvir desenho</strong>.</p>
+    </section>
+
+    <section class="palco-giz" aria-label="Quadro de desenho musical">
+      <canvas id="quadro-giz"></canvas>
+      <div id="linha-tempo" class="linha-tempo"></div>
+    </section>
+
+    <div class="barra-giz">
+      <div class="cores-giz" role="group" aria-label="Cores do giz">
+        <button type="button" class="cor-btn" data-cor="#D45711" style="background:#D45711;" aria-label="Giz terracota" aria-pressed="true"></button>
+        <button type="button" class="cor-btn" data-cor="#FDB324" style="background:#FDB324;" aria-label="Giz amarelo" aria-pressed="false"></button>
+        <button type="button" class="cor-btn" data-cor="#7DA0C0" style="background:#7DA0C0;" aria-label="Giz azul" aria-pressed="false"></button>
+        <button type="button" class="cor-btn" data-cor="#B9728F" style="background:#B9728F;" aria-label="Giz rosa" aria-pressed="false"></button>
+      </div>
+      <div class="botoes">
+        <button type="button" class="botao-grande" id="btn-ouvir">▶ Ouvir desenho</button>
+        <button type="button" class="botao-grande secundario" id="btn-limpar">Limpar papel</button>
+      </div>
+    </div>
+
+    <section class="turma-sons" aria-label="Notas da turma">
+      <button type="button" class="pad-bicho" data-nota="0">
+        <img src="../../assets/kikico.webp" alt="">
+        <span>Kikico (Fá)</span>
+      </button>
+      <button type="button" class="pad-bicho" data-nota="2">
+        <img src="../../assets/nina.webp" alt="">
+        <span>Nina (Lá)</span>
+      </button>
+      <button type="button" class="pad-bicho" data-nota="3">
+        <img src="../../assets/tiao-sentado.webp" alt="">
+        <span>Tião (Dó)</span>
+      </button>
+      <button type="button" class="pad-bicho" data-nota="5">
+        <img src="../../assets/puff-k1.webp" alt="">
+        <span>Puff (Fá agudo)</span>
+      </button>
+    </section>
+  </main>
+
+  <script src="../som-calmo.js"></script>
+  <script>
+    (function () {
+      var canvas = document.getElementById("quadro-giz");
+      var ctx = canvas.getContext("2d");
+      var linhaTempo = document.getElementById("linha-tempo");
+      var corAtual = "#D45711";
+      var desenhando = false;
+      var ultimoX = 0;
+      var ultimoY = 0;
+      var ultimoSom = 0;
+      var pontos = [];
+      var timerPlayback = null;
+
+      function ajustarTamanho() {
+        var rect = canvas.getBoundingClientRect();
+        var ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * ratio);
+        canvas.height = Math.round(rect.height * ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        redesenhar();
+      }
+
+      function redesenhar() {
+        var rect = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        for (var i = 0; i < pontos.length; i++) {
+          var p = pontos[i];
+          if (p.novo) continue;
+          var ant = pontos[i - 1];
+          if (!ant) continue;
+          ctx.strokeStyle = p.cor;
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.moveTo(ant.x * rect.width, ant.y * rect.height);
+          ctx.lineTo(p.x * rect.width, p.y * rect.height);
+          ctx.stroke();
+        }
+      }
+
+      function tocarPorAltura(yNorm) {
+        if (!window.SomCalmo) return;
+        var agora = Date.now();
+        if (agora - ultimoSom < 150) return;
+        ultimoSom = agora;
+        var esc = window.SomCalmo.PENTATONICA;
+        var idx = Math.floor((1 - Math.max(0, Math.min(0.99, yNorm))) * esc.length);
+        window.SomCalmo.notaIndice(idx);
+      }
+
+      function posRelativa(e) {
+        var rect = canvas.getBoundingClientRect();
+        var cx = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0].clientX);
+        var cy = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0].clientY);
+        return {
+          x: Math.max(0, Math.min(1, (cx - rect.left) / rect.width)),
+          y: Math.max(0, Math.min(1, (cy - rect.top) / rect.height)),
+          px: cx - rect.left,
+          py: cy - rect.top
+        };
+      }
+
+      canvas.addEventListener("pointerdown", function (e) {
+        desenhando = true;
+        var p = posRelativa(e);
+        ultimoX = p.px;
+        ultimoY = p.py;
+        pontos.push({ x: p.x, y: p.y, cor: corAtual, novo: true });
+        tocarPorAltura(p.y);
+      });
+
+      canvas.addEventListener("pointermove", function (e) {
+        if (!desenhando) return;
+        var p = posRelativa(e);
+        ctx.strokeStyle = corAtual;
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(ultimoX, ultimoY);
+        ctx.lineTo(p.px, p.py);
+        ctx.stroke();
+        ultimoX = p.px;
+        ultimoY = p.py;
+        pontos.push({ x: p.x, y: p.y, cor: corAtual, novo: false });
+        tocarPorAltura(p.y);
+      });
+
+      function soltar() { desenhando = false; }
+      canvas.addEventListener("pointerup", soltar);
+      canvas.addEventListener("pointercancel", soltar);
+      canvas.addEventListener("pointerleave", soltar);
+
+      document.querySelectorAll(".cor-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          corAtual = btn.getAttribute("data-cor");
+          document.querySelectorAll(".cor-btn").forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+        });
+      });
+
+      document.querySelectorAll(".pad-bicho").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = parseInt(btn.getAttribute("data-nota"), 10);
+          if (window.SomCalmo) window.SomCalmo.notaIndice(idx);
+        });
+      });
+
+      document.getElementById("btn-limpar").addEventListener("click", function () {
+        if (timerPlayback) { clearInterval(timerPlayback); timerPlayback = null; }
+        linhaTempo.style.display = "none";
+        pontos = [];
+        redesenhar();
+        if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+      });
+
+      document.getElementById("btn-ouvir").addEventListener("click", function () {
+        if (!pontos.length) return;
+        if (timerPlayback) { clearInterval(timerPlayback); timerPlayback = null; }
+        var passo = 0;
+        var PASSOS = 16;
+        linhaTempo.style.display = "block";
+        timerPlayback = setInterval(function () {
+          var xMin = passo / PASSOS;
+          var xMax = (passo + 1) / PASSOS;
+          linhaTempo.style.left = (xMin * 100) + "%";
+          var naFaixa = pontos.filter(function (p) { return p.x >= xMin && p.x < xMax; });
+          if (naFaixa.length && window.SomCalmo) {
+            var medioY = naFaixa.reduce(function (s, p) { return s + p.y; }, 0) / naFaixa.length;
+            var idx = Math.floor((1 - Math.max(0, Math.min(0.99, medioY))) * window.SomCalmo.PENTATONICA.length);
+            window.SomCalmo.notaIndice(idx);
+          }
+          passo++;
+          if (passo >= PASSOS) {
+            clearInterval(timerPlayback);
+            timerPlayback = null;
+            setTimeout(function () { linhaTempo.style.display = "none"; }, 300);
+          }
+        }, 240);
+      });
+
+      window.addEventListener("resize", ajustarTamanho);
+      ajustarTamanho();
+    })();
+  </script>
+</body>
+</html>

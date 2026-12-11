@@ -1,0 +1,253 @@
+/* Estilos compartilhados da área /brincar/ — Mini Mundo do Kikico
+   Regras: baixa estimulação, alvos grandes (>= 56px), zero anúncios, respeito a ?calmo (.reduz) */
+
+.brincar-topo {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  background: rgba(255, 246, 236, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(43, 29, 18, 0.08);
+}
+
+.brincar-topo .marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--texto-forte);
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.brincar-topo .marca img {
+  border-radius: 50%;
+}
+
+.brincar-acoes-pais {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill-suave {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(43, 29, 18, 0.16);
+  background: #FFFDF9;
+  color: var(--texto-forte);
+  font-family: var(--corpo);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s var(--lento), background 0.2s var(--lento);
+}
+
+.pill-suave:hover {
+  background: var(--claro);
+  transform: translateY(-1px);
+}
+
+.pill-suave[aria-pressed="true"] {
+  background: var(--noite);
+  color: #fff;
+  border-color: var(--noite);
+}
+
+.brincar-main {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+.brincar-cabeca {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 36px;
+}
+
+.brincar-cabeca h1 {
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  margin: 8px 0 12px;
+}
+
+.brincar-cabeca p {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--texto);
+}
+
+.tag-idade {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: #F4E6D6;
+  color: var(--botao);
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+}
+
+.grade-atividades {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 22px;
+}
+
+.card-atividade {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #FFFDF9;
+  border: 1.5px solid rgba(43, 29, 18, 0.1);
+  border-radius: var(--raio);
+  padding: 24px 22px 20px;
+  box-shadow: 0 10px 30px rgba(74, 53, 37, 0.07);
+  transition: transform 0.28s var(--lento), box-shadow 0.28s var(--lento);
+}
+
+.card-atividade:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgba(74, 53, 37, 0.11);
+}
+
+.card-atividade-topo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.card-icone {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 1.7rem;
+  flex-shrink: 0;
+}
+
+.card-atividade h2 {
+  font-size: 1.32rem;
+  margin: 0;
+}
+
+.card-atividade p {
+  margin: 0 0 16px;
+  font-size: 0.98rem;
+  color: var(--texto);
+}
+
+.card-meta {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #6B5340;
+  margin-bottom: 14px;
+}
+
+.botao-grande {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 14px 24px;
+  border-radius: 99px;
+  border: none;
+  background: var(--botao);
+  color: #fff;
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: 1.08rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--botao-sombra);
+  transition: transform 0.16s var(--lento), box-shadow 0.16s var(--lento);
+}
+
+.botao-grande:hover {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 var(--botao-sombra);
+}
+
+.botao-grande:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--botao-sombra);
+}
+
+.botao-grande.secundario {
+  background: #FFFDF9;
+  color: var(--texto-forte);
+  border: 1.5px solid rgba(43, 29, 18, 0.18);
+  box-shadow: 0 5px 0 #D9CBB5;
+}
+
+.botao-grande.secundario:hover {
+  box-shadow: 0 3px 0 #D9CBB5;
+}
+
+.caixa-papel {
+  background: #FAF6EE;
+  border: 1.5px solid rgba(43, 29, 18, 0.12);
+  border-radius: var(--raio);
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(74, 53, 37, 0.07);
+}
+
+.aviso-pais {
+  margin-top: 32px;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: #FBEBDD;
+  color: var(--texto);
+  font-size: 0.94rem;
+}
+
+.rodape-brincar {
+  text-align: center;
+  padding: 28px 20px 44px;
+  font-size: 0.9rem;
+  color: #6B5340;
+  border-top: 1px solid rgba(43, 29, 18, 0.08);
+}
+
+.rodape-brincar a {
+  color: var(--botao);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .brincar-topo {
+    padding: 10px 14px;
+  }
+  .brincar-main {
+    padding: 22px 14px 60px;
+  }
+  .caixa-papel {
+    padding: 16px;
+  }
+}
+
+@media print {
+  .brincar-topo,
+  .nao-imprime {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+}

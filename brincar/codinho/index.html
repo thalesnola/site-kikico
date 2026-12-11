@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Primeiros Passos com o Codinho · Mini Mundo do Kikico</title>
+  <meta name="description" content="Escolha setas grandes para guiar o Kikico até a bola em um tabuleiro calmo, sem relógio nem pressa.">
+  <meta name="theme-color" content="#FFF6EC">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://kikico.com.br/brincar/codinho/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../estilo.css">
+  <link rel="stylesheet" href="../brincar.css">
+  <style>
+    .codinho-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 380px) 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .tabuleiro {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: #FAF6EE;
+      border: 2px solid rgba(43, 29, 18, 0.14);
+      border-radius: 26px;
+      padding: 12px;
+      box-shadow: 0 10px 28px rgba(74, 53, 37, 0.08);
+    }
+    .casa {
+      aspect-ratio: 1;
+      border-radius: 16px;
+      background: #FFFDF9;
+      border: 1px solid rgba(43, 29, 18, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 1.9rem;
+    }
+    .casa img {
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
+    }
+    .painel-comandos {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .fila-passos {
+      min-height: 68px;
+      padding: 12px;
+      border-radius: 20px;
+      background: #FAF6EE;
+      border: 1.5px dashed rgba(43, 29, 18, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .passo-chip {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #FFFDF9;
+      border: 1.5px solid var(--botao);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--texto-forte);
+    }
+    .setas-grade {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .seta-btn {
+      min-height: 64px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(43, 29, 18, 0.16);
+      background: #FFFDF9;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--texto-forte);
+      cursor: pointer;
+      box-shadow: 0 5px 0 #D9CBB5;
+    }
+    .seta-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #D9CBB5;
+    }
+    .codinho-status {
+      padding: 16px;
+      border-radius: 18px;
+      background: #FBEBDD;
+      font-weight: 700;
+      min-height: 56px;
+    }
+    .codinho-status.ok {
+      background: #E8F1E4;
+    }
+    @media (max-width: 760px) {
+      .codinho-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PHVJ25LKRX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PHVJ25LKRX');
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="brincar-topo">
+    <a class="marca" href="../index.html">
+      <img src="../../assets/avatar.webp" width="38" height="38" alt="">
+      <span>← Brincar</span>
+    </a>
+    <div class="brincar-acoes-pais">
+      <button type="button" class="pill-suave" id="btn-som" aria-pressed="false">Som suave ligado</button>
+      <button type="button" class="pill-suave" id="btn-calmo" aria-pressed="false">Modo calmo</button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="brincar-main">
+    <section class="brincar-cabeca">
+      <span class="tag-idade">Inspirado no ScratchJr · Série Codinho</span>
+      <h1>Primeiros Passos com o Codinho</h1>
+      <p>Toque nas setas para montar o caminho do Kikico até a bola. Depois toque em <strong>Ir!</strong></p>
+    </section>
+
+    <div class="codinho-layout">
+      <div class="tabuleiro" id="tabuleiro" aria-label="Tabuleiro 4 por 4"></div>
+
+      <div class="painel-comandos">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 id="fase-titulo" style="margin:0;font-size:1.25rem;"></h2>
+          <button type="button" class="pill-suave" id="btn-proxima-fase">Trocar fase</button>
+        </div>
+
+        <div class="fila-passos" id="fila" aria-label="Sequência de setas escolhidas"></div>
+
+        <div class="setas-grade" role="group" aria-label="Setas de direção">
+          <button type="button" class="seta-btn" data-dir="C" aria-label="Cima">↑</button>
+          <button type="button" class="seta-btn" data-dir="B" aria-label="Baixo">↓</button>
+          <button type="button" class="seta-btn" data-dir="E" aria-label="Esquerda">←</button>
+          <button type="button" class="seta-btn" data-dir="D" aria-label="Direita">→</button>
+        </div>
+
+        <div class="botoes">
+          <button type="button" class="botao-grande" id="btn-ir">▶ Ir!</button>
+          <button type="button" class="botao-grande secundario" id="btn-limpar-passos">Limpar</button>
+        </div>
+
+        <div class="codinho-status" id="status" aria-live="polite">Escolha até 6 setas para começar.</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../som-calmo.js"></script>
+  <script>
+    (function () {
+      var FASES = [
+        { nome: "Fase 1 · Caminho reto", inicio: [1, 0], alvo: [1, 3], puffs: [[0, 2], [2, 1]] },
+        { nome: "Fase 2 · Curva na sala", inicio: [3, 0], alvo: [1, 2], puffs: [[2, 0], [3, 2], [1, 1]] },
+        { nome: "Fase 3 · Desviando dos puffs", inicio: [0, 0], alvo: [3, 2], puffs: [[0, 1], [1, 2], [2, 1]] },
+        { nome: "Fase 4 · Volta pelo cantinho", inicio: [3, 3], alvo: [0, 1], puffs: [[2, 3], [1, 2], [2, 1]] }
+      ];
+
+      var SIMBOLOS = { C: "↑", B: "↓", E: "←", D: "→" };
+      var DELTAS = { C: [-1, 0], B: [1, 0], E: [0, -1], D: [0, 1] };
+
+      var faseIdx = 0;
+      var pos = [0, 0];
+      var passos = [];
+      var rodando = false;
+
+      var tabuleiroEl = document.getElementById("tabuleiro");
+      var filaEl = document.getElementById("fila");
+      var statusEl = document.getElementById("status");
+      var faseTituloEl = document.getElementById("fase-titulo");
+
+      function ehPuff(r, c) {
+        return FASES[faseIdx].puffs.some(function (p) { return p[0] === r && p[1] === c; });
+      }
+
+      function carregarFase(idx) {
+        faseIdx = idx % FASES.length;
+        pos = FASES[faseIdx].inicio.slice();
+        passos = [];
+        rodando = false;
+        statusEl.className = "codinho-status";
+        statusEl.textContent = "Escolha até 6 setas para guiar o Kikico até a bola.";
+        renderizar();
+      }
+
+      function renderizar() {
+        var f = FASES[faseIdx];
+        faseTituloEl.textContent = f.nome;
+        tabuleiroEl.innerHTML = "";
+        for (var r = 0; r < 4; r++) {
+          for (var c = 0; c < 4; c++) {
+            var casa = document.createElement("div");
+            casa.className = "casa";
+            if (pos[0] === r && pos[1] === c) {
+              casa.innerHTML = "<img src='../../assets/avatar.webp' alt='Kikico'>";
+            } else if (f.alvo[0] === r && f.alvo[1] === c) {
+              casa.innerHTML = "<span aria-label='Bola'>⚽</span>";
+            } else if (ehPuff(r, c)) {
+              casa.innerHTML = "<img src='../../assets/puff-k1.webp' alt='Puff'>";
+            }
+            tabuleiroEl.appendChild(casa);
+          }
+        }
+
+        filaEl.innerHTML = "";
+        if (!passos.length) {
+          filaEl.innerHTML = "<span style='color:#6B5340;'>Suas setas aparecem aqui...</span>";
+        } else {
+          passos.forEach(function (d) {
+            var chip = document.createElement("span");
+            chip.className = "passo-chip";
+            chip.textContent = SIMBOLOS[d];
+            filaEl.appendChild(chip);
+          });
+        }
+      }
+
+      document.querySelectorAll(".seta-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (rodando || passos.length >= 6) return;
+          passos.push(btn.getAttribute("data-dir"));
+          if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+          renderizar();
+        });
+      });
+
+      document.getElementById("btn-limpar-passos").addEventListener("click", function () {
+        if (rodando) return;
+        carregarFase(faseIdx);
+      });
+
+      document.getElementById("btn-proxima-fase").addEventListener("click", function () {
+        if (rodando) return;
+        carregarFase(faseIdx + 1);
+      });
+
+      document.getElementById("btn-ir").addEventListener("click", function () {
+        if (rodando || !passos.length) return;
+        rodando = true;
+        pos = FASES[faseIdx].inicio.slice();
+        renderizar();
+        var i = 0;
+        var timer = setInterval(function () {
+          if (i >= passos.length) {
+            clearInterval(timer);
+            rodando = false;
+            var alvo = FASES[faseIdx].alvo;
+            if (pos[0] !== alvo[0] || pos[1] !== alvo[1]) {
+              statusEl.className = "codinho-status";
+              statusEl.textContent = "Quase chegou! Limpe e tente mais um passinho.";
+            }
+            return;
+          }
+          var d = DELTAS[passos[i]];
+          var nr = pos[0] + d[0];
+          var nc = pos[1] + d[1];
+          if (nr < 0 || nr > 3 || nc < 0 || nc > 3 || ehPuff(nr, nc)) {
+            clearInterval(timer);
+            rodando = false;
+            statusEl.className = "codinho-status";
+            statusEl.textContent = "Opa, tinha um puff ou parede ali! Limpe e tente outro caminho.";
+            return;
+          }
+          pos = [nr, nc];
+          if (window.SomCalmo) window.SomCalmo.notaIndice(i % 6);
+          renderizar();
+          var alvo = FASES[faseIdx].alvo;
+          if (pos[0] === alvo[0] && pos[1] === alvo[1]) {
+            clearInterval(timer);
+            rodando = false;
+            if (window.SomCalmo) window.SomCalmo.sinoSuave();
+            statusEl.className = "codinho-status ok";
+            statusEl.textContent = "Chegou na bola! Toque em 'Trocar fase' para um novo caminho.";
+            return;
+          }
+          i++;
+        }, 460);
+      });
+
+      carregarFase(0);
+    })();
+  </script>
+</body>
+</html>
