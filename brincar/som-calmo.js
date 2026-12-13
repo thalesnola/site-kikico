@@ -4,6 +4,7 @@
   var ctx = null;
   var mestre = null;
   var mudo = false;
+  var inicializado = false;
   // Escala pentatônica suave de Fá maior (F4, G4, A4, C5, D5, F5)
   var PENTATONICA = [349.23, 392.0, 440.0, 523.25, 587.33, 698.46];
 
@@ -18,21 +19,17 @@
       if (!AC) return null;
       ctx = new AC();
       mestre = ctx.createGain();
-      mestre.gain.value = 0.22;
+      mestre.gain.value = 0.48;
       mestre.connect(ctx.destination);
-    }
-    if (ctx.state === "suspended") {
-      ctx.resume().catch(function () {});
     }
     return ctx;
   }
 
-  function tocarNota(freq, dur, ganho, atraso) {
-    var c = garantirCtx();
-    if (!c || !mestre) return;
+  function agendarNota(c, freq, dur, ganho, atraso) {
+    if (!c || !mestre || mudo) return;
     var t0 = c.currentTime + (atraso || 0);
     var d = dur || 0.7;
-    var g0 = ganho || 0.28;
+    var g0 = ganho || 0.36;
 
     var osc = c.createOscillator();
     var osc2 = c.createOscillator();
@@ -45,10 +42,10 @@
     osc2.frequency.setValueAtTime(freq * 2, t0);
 
     var g2 = c.createGain();
-    g2.gain.value = 0.12;
+    g2.gain.value = 0.16;
 
     env.gain.setValueAtTime(0.0001, t0);
-    env.gain.exponentialRampToValueAtTime(g0, t0 + 0.025);
+    env.gain.exponentialRampToValueAtTime(g0, t0 + 0.02);
     env.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
 
     osc.connect(env);
@@ -62,19 +59,31 @@
     osc2.stop(t0 + d + 0.05);
   }
 
+  function tocarNota(freq, dur, ganho, atraso) {
+    var c = garantirCtx();
+    if (!c || !mestre) return;
+    if (c.state === "suspended") {
+      c.resume().then(function () {
+        agendarNota(c, freq, dur, ganho, atraso);
+      }).catch(function () {});
+    } else {
+      agendarNota(c, freq, dur, ganho, atraso);
+    }
+  }
+
   function notaIndice(i) {
     var idx = Math.max(0, Math.min(PENTATONICA.length - 1, i));
-    tocarNota(PENTATONICA[idx], 0.85, 0.28, 0);
+    tocarNota(PENTATONICA[idx], 0.85, 0.38, 0);
   }
 
   function sinoSuave() {
-    tocarNota(523.25, 0.9, 0.22, 0);
-    tocarNota(659.25, 1.0, 0.2, 0.16);
-    tocarNota(783.99, 1.2, 0.22, 0.32);
+    tocarNota(523.25, 0.9, 0.32, 0);
+    tocarNota(659.25, 1.0, 0.3, 0.16);
+    tocarNota(783.99, 1.2, 0.32, 0.32);
   }
 
   function cliqueSuave() {
-    tocarNota(440.0, 0.25, 0.14, 0);
+    tocarNota(440.0, 0.25, 0.24, 0);
   }
 
   function estaMudo() {
@@ -90,6 +99,8 @@
   }
 
   function inicializarModoCalmo() {
+    if (inicializado) return;
+    inicializado = true;
     var mq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
     var urlCalmo = /[?&]calmo(=|&|$)/.test(location.search);
     if ((mq && mq.matches) || urlCalmo) {

@@ -12,14 +12,6 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../estilo.css">
   <link rel="stylesheet" href="brincar.css">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PHVJ25LKRX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-PHVJ25LKRX');
-  </script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -38,13 +30,20 @@
 
   <main id="conteudo" class="brincar-main">
     <section class="brincar-cabeca">
-      <span class="tag-idade">1 a 5 anos · Baixa estimulação · Zero anúncios</span>
+      <span class="tag-idade">1 a 6 anos · Baixa estimulação · Zero anúncios · Zero coleta</span>
       <h1>Brincar e descobrir com calma</h1>
-      <p>Seis cantinhos curtos para fazer junto com a criança — com começo, meio, fim claro e convite para voltar ao chão da sala.</p>
+      <p>Oito cantinhos curtos para fazer junto com a criança — com começo, meio, fim claro e opção de folha A4 para imprimir.</p>
     </section>
 
+    <nav class="filtro-idades" aria-label="Filtrar atividades por idade">
+      <button type="button" class="pill-suave" data-faixa="todas" aria-pressed="true">Todas (1 a 6 anos)</button>
+      <button type="button" class="pill-suave" data-faixa="1-2" aria-pressed="false">1 a 2 anos</button>
+      <button type="button" class="pill-suave" data-faixa="3-4" aria-pressed="false">3 a 4 anos</button>
+      <button type="button" class="pill-suave" data-faixa="5-6" aria-pressed="false">5 a 6 anos · Codinho</button>
+    </nav>
+
     <section class="grade-atividades" aria-label="Atividades disponíveis">
-      <article class="card-atividade">
+      <article class="card-atividade" data-idades="1-2,3-4,5-6">
         <div>
           <div class="card-atividade-topo">
             <div class="card-icone" style="background:#FBEBDD;">📖</div>
@@ -56,7 +55,7 @@
         <a class="botao-grande" href="historias/">Abrir histórias</a>
       </article>
 
-      <article class="card-atividade">
+      <article class="card-atividade" data-idades="1-2,3-4,5-6">
         <div>
           <div class="card-atividade-topo">
             <div class="card-icone" style="background:#FCE8DF;">🖍️</div>
@@ -68,7 +67,31 @@
         <a class="botao-grande" href="som/">Desenhar e ouvir</a>
       </article>
 
-      <article class="card-atividade">
+      <article class="card-atividade" data-idades="1-2,3-4,5-6">
+        <div>
+          <div class="card-atividade-topo">
+            <div class="card-icone" style="background:#F4E6D6;">✏️</div>
+            <h2>Traços e Letras Calmas</h2>
+          </div>
+          <p>Pré-traçado para os menores (1–3 anos) e letras bastão A–Z em português (3–5 anos), com botão para imprimir a folha A4.</p>
+          <div class="card-meta">1 a 5 anos · Tela + folha A4</div>
+        </div>
+        <a class="botao-grande" href="tracar/">Traçar com calma</a>
+      </article>
+
+      <article class="card-atividade" data-idades="1-2,3-4,5-6">
+        <div>
+          <div class="card-atividade-topo">
+            <div class="card-icone" style="background:#E8F1E4;">🔎</div>
+            <h2>Sombras e Pares da Vila</h2>
+          </div>
+          <p>Encontre a sombra certa ou ligue bichos, objetos e partes do corpo sem cronômetro nem aviso de erro, na tela ou no papel.</p>
+          <div class="card-meta">1 a 5 anos · Tela + folha A4</div>
+        </div>
+        <a class="botao-grande" href="pares/">Encontrar pares</a>
+      </article>
+
+      <article class="card-atividade" data-idades="1-2,3-4,5-6">
         <div>
           <div class="card-atividade-topo">
             <div class="card-icone" style="background:#E8F1E4;">📦</div>
@@ -80,7 +103,7 @@
         <a class="botao-grande" href="fora-da-tela/">Ver missões</a>
       </article>
 
-      <article class="card-atividade">
+      <article class="card-atividade" data-idades="1-2,3-4">
         <div>
           <div class="card-atividade-topo">
             <div class="card-icone" style="background:#E6EEF6;">🗺️</div>
@@ -92,7 +115,7 @@
         <a class="botao-grande" href="vila/">Explorar a vila</a>
       </article>
 
-      <article class="card-atividade">
+      <article class="card-atividade" data-idades="3-4,5-6">
         <div>
           <div class="card-atividade-topo">
             <div class="card-icone" style="background:#F6EAF0;">🧩</div>
@@ -104,14 +127,14 @@
         <a class="botao-grande" href="sequencia/">Montar histórias</a>
       </article>
 
-      <article class="card-atividade">
+      <article class="card-atividade" data-idades="3-4,5-6">
         <div>
           <div class="card-atividade-topo">
             <div class="card-icone" style="background:#FFF3D6;">🚂</div>
             <h2>Primeiros Passos com o Codinho</h2>
           </div>
           <p>Escolha setas grandes para ajudar o Kikico a chegar até a bola ou o caminhão em um tabuleiro calmo, sem relógio nem pressa.</p>
-          <div class="card-meta">3 a 5 anos · Pré-lógica visual</div>
+          <div class="card-meta">3 a 6 anos · Pré-lógica visual</div>
         </div>
         <a class="botao-grande" href="codinho/">Guiar o caminho</a>
       </article>
@@ -127,6 +150,26 @@
     <p>© 2026 Mini Mundo do Kikico · feito de família para família.</p>
   </footer>
 
-  <script src="som-calmo.js"></script>
+  <script src="som-calmo.js?v=2"></script>
+  <script>
+    (function () {
+      var botoes = document.querySelectorAll(".filtro-idades [data-faixa]");
+      var cards = document.querySelectorAll(".grade-atividades .card-atividade[data-idades]");
+      botoes.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var faixa = btn.getAttribute("data-faixa");
+          botoes.forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          cards.forEach(function (card) {
+            var lista = (card.getAttribute("data-idades") || "").split(",");
+            var visivel = faixa === "todas" || lista.indexOf(faixa) !== -1;
+            card.classList.toggle("oculto", !visivel);
+          });
+          if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

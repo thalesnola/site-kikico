@@ -107,6 +107,18 @@
   gap: 22px;
 }
 
+.filtro-idades {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 28px;
+}
+
+.card-atividade.oculto {
+  display: none;
+}
+
 .card-atividade {
   display: flex;
   flex-direction: column;

@@ -208,7 +208,7 @@
     </section>
   </main>
 
-  <script src="../som-calmo.js"></script>
+  <script src="../som-calmo.js?v=2"></script>
   <script>
     (function () {
       var TOTAL = 20;
@@ -321,22 +321,69 @@
         boxTexto.classList.toggle("visivel", mostrarTexto);
       });
 
-      btnVoz.addEventListener("click", function () {
+      var vozPt = null;
+      function carregarVozes() {
         if (!("speechSynthesis" in window)) return;
-        if (window.speechSynthesis.speaking) {
+        var lista = window.speechSynthesis.getVoices() || [];
+        vozPt = lista.find(function (v) { return /^pt[-_]BR/i.test(v.lang); })
+          || lista.find(function (v) { return /^pt/i.test(v.lang); })
+          || null;
+      }
+      if ("speechSynthesis" in window) {
+        carregarVozes();
+        if ("onvoiceschanged" in window.speechSynthesis) {
+          window.speechSynthesis.onvoiceschanged = carregarVozes;
+        }
+      }
+
+      btnVoz.addEventListener("click", function () {
+        if (!("speechSynthesis" in window)) {
+          if (!mostrarTexto) btnTexto.click();
+          return;
+        }
+        if (window.speechSynthesis.speaking || btnVoz.getAttribute("aria-pressed") === "true") {
           pararVoz();
           return;
         }
+        carregarVozes();
         var texto = (textos && textos[livroAtual] && textos[livroAtual].paginas[paginaAtual - 1]) || "";
+        texto = texto.replace(/\s*\d{2}\s*\/\s*20\s*Mini Mundo do Kikico[\s\S]*$/i, "").trim();
         if (!texto) texto = "Observe a imagem com calma e conte o que o Kikico está fazendo.";
+
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.resume();
+
         var fala = new SpeechSynthesisUtterance(texto);
-        fala.lang = "pt-BR";
+        fala.lang = (vozPt && vozPt.lang) || "pt-BR";
+        if (vozPt) fala.voice = vozPt;
         fala.rate = 0.88;
         fala.pitch = 1.0;
-        fala.onend = pararVoz;
+        var iniciou = false;
+        var tInicio = Date.now();
+        fala.onstart = function () { iniciou = true; tInicio = Date.now(); };
+        fala.onend = function () {
+          pararVoz();
+          if (Date.now() - tInicio < 250 && !mostrarTexto) {
+            btnTexto.click();
+          }
+        };
+        fala.onerror = function () {
+          pararVoz();
+          if (!mostrarTexto) btnTexto.click();
+        };
+
         btnVoz.setAttribute("aria-pressed", "true");
         btnVoz.textContent = "Pausar leitura";
-        window.speechSynthesis.speak(fala);
+
+        setTimeout(function () {
+          window.speechSynthesis.speak(fala);
+          setTimeout(function () {
+            if (!iniciou && !window.speechSynthesis.speaking) {
+              pararVoz();
+              if (!mostrarTexto) btnTexto.click();
+            }
+          }, 1200);
+        }, 50);
       });
 
       document.addEventListener("keydown", function (e) {

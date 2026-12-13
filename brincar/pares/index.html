@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sombras e Pares da Vila · Mini Mundo do Kikico</title>
+  <meta name="description" content="Associe sombras, bichos e objetos do dia a dia sem pressa e sem erro punitivo, na tela ou em folha A4.">
+  <meta name="theme-color" content="#FFF6EC">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://kikico.com.br/brincar/pares/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../estilo.css">
+  <link rel="stylesheet" href="../brincar.css">
+  <style>
+    .pares-topo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .modo-grupo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pares-grade {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .coluna-pares {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .par-card {
+      min-height: 92px;
+      padding: 14px 16px;
+      border-radius: 22px;
+      border: 2px solid rgba(43, 29, 18, 0.14);
+      background: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      font-family: var(--titulo);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--texto-forte);
+      box-shadow: 0 6px 16px rgba(74, 53, 37, 0.06);
+      transition: transform 0.18s var(--lento), border-color 0.2s var(--lento), background 0.2s var(--lento);
+    }
+    .par-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: var(--claro);
+    }
+    .par-card.selecionado {
+      border-color: var(--botao);
+      background: #FBEBDD;
+      transform: scale(1.02);
+    }
+    .par-card.combinado {
+      border-color: #4D7C5B;
+      background: #E8F1E4;
+      cursor: default;
+      box-shadow: none;
+    }
+    .par-card.suave-volta {
+      background: #F4E6D6;
+    }
+    .par-emoji {
+      font-size: 2.35rem;
+      line-height: 1;
+    }
+    .par-sombra {
+      filter: brightness(0) saturate(100%) opacity(0.32);
+    }
+    .retorno-pares {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: #E8F1E4;
+      color: var(--texto-forte);
+      text-align: center;
+      font-family: var(--titulo);
+      font-size: 1.12rem;
+      display: none;
+    }
+    .retorno-pares.visivel {
+      display: block;
+    }
+    .pares-rodape-acoes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .folha-impressao-cabeca {
+      display: none;
+    }
+    @media (max-width: 580px) {
+      .pares-grade {
+        gap: 10px;
+      }
+      .par-card {
+        min-height: 78px;
+        padding: 10px;
+        font-size: 0.95rem;
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+    @media print {
+      .nao-imprime {
+        display: none !important;
+      }
+      body, .brincar-main, .caixa-papel {
+        background: #fff !important;
+        box-shadow: none !important;
+        border-color: #ccc !important;
+      }
+      .folha-impressao-cabeca {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 12px;
+        margin-bottom: 20px;
+        border-bottom: 1.5px solid #bbb;
+        font-family: var(--titulo);
+        font-size: 1rem;
+        color: #222;
+      }
+      .pares-grade {
+        gap: 64px;
+      }
+      .par-card {
+        box-shadow: none !important;
+        border-color: #888 !important;
+        background: #fff !important;
+        min-height: 110px;
+      }
+      .par-sombra {
+        filter: brightness(0) saturate(100%) opacity(0.85);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="brincar-topo nao-imprime">
+    <a class="marca" href="../index.html">
+      <img src="../../assets/avatar.webp" width="38" height="38" alt="">
+      <span>← Brincar</span>
+    </a>
+    <div class="brincar-acoes-pais">
+      <button type="button" class="pill-suave" id="btn-som" aria-pressed="false">Som suave ligado</button>
+      <button type="button" class="pill-suave" id="btn-calmo" aria-pressed="false">Modo calmo</button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="brincar-main">
+    <section class="brincar-cabeca nao-imprime">
+      <span class="tag-idade">1 a 5 anos · Atenção calma e associação</span>
+      <h1>Sombras e Pares da Vila</h1>
+      <p>Toque em uma figura de um lado e encontre quem combina com ela do outro lado — sem relógio e sem erro punitivo.</p>
+    </section>
+
+    <section class="caixa-papel">
+      <div class="folha-impressao-cabeca">
+        <span><strong>Mini Mundo do Kikico</strong> · Ligue os pares com giz</span>
+        <span>Nome: _______________________ &nbsp;&nbsp; Data: ____/____/____</span>
+      </div>
+
+      <div class="pares-topo nao-imprime">
+        <div class="modo-grupo" role="group" aria-label="Escolha a faixa etária">
+          <button type="button" class="pill-suave" id="modo-sombras" aria-pressed="true">1 a 3 anos · Sombras (3 pares)</button>
+          <button type="button" class="pill-suave" id="modo-vila" aria-pressed="false">3 a 5 anos · Pares da Vila (4 pares)</button>
+        </div>
+        <span class="tag-idade" id="status-pares">0 de 3 encontrados</span>
+      </div>
+
+      <div class="pares-grade">
+        <div class="coluna-pares" id="col-esq" aria-label="Figuras para escolher"></div>
+        <div class="coluna-pares" id="col-dir" aria-label="Pares correspondentes"></div>
+      </div>
+
+      <div class="retorno-pares" id="retorno-pares" role="status">
+        💛 Muito bem! Todos os pares se encontraram com calma.
+      </div>
+
+      <div class="pares-rodape-acoes nao-imprime">
+        <button type="button" class="botao-grande" id="btn-nova-rodada">Nova rodada</button>
+        <button type="button" class="pill-suave" id="btn-imprimir" title="Para mães, pais e escolas">🖨️ Imprimir folha A4</button>
+      </div>
+    </section>
+
+    <aside class="aviso-pais nao-imprime">
+      <strong>Dica para o adulto:</strong> clique em <strong>Nova rodada</strong> para gerar novas combinações, ou em <strong>Imprimir folha A4</strong> para a criança ligar os pares com lápis ou giz no papel. Zero coleta de dados.
+    </aside>
+  </main>
+
+  <footer class="rodape-brincar nao-imprime">
+    <p><a href="../index.html">← Voltar para Brincar</a> · <a href="../../escolas/">Escolas e Famílias</a></p>
+  </footer>
+
+  <script src="../som-calmo.js?v=2"></script>
+  <script>
+    (function () {
+      var BANCO_SOMBRAS = [
+        { id: "sol", emoji: "☀️", nome: "Sol" },
+        { id: "pato", emoji: "🦆", nome: "Pato" },
+        { id: "folha", emoji: "🍃", nome: "Folha" },
+        { id: "casa", emoji: "🏠", nome: "Casa" },
+        { id: "bola", emoji: "⚽", nome: "Bola" },
+        { id: "nuvem", emoji: "☁️", nome: "Nuvem" },
+        { id: "carro", emoji: "🚗", nome: "Carro" },
+        { id: "flor", emoji: "🌼", nome: "Flor" }
+      ];
+
+      var BANCO_VILA = [
+        { id: "abelha", esqEmoji: "🐝", esqTexto: "Abelha", dirEmoji: "🌼", dirTexto: "Flor" },
+        { id: "coelho", esqEmoji: "🐰", esqTexto: "Coelho", dirEmoji: "🥕", dirTexto: "Cenoura" },
+        { id: "mao", esqEmoji: "✋", esqTexto: "Mão", dirEmoji: "🧤", dirTexto: "Luva" },
+        { id: "pe", esqEmoji: "🦶", esqTexto: "Pé", dirEmoji: "👟", dirTexto: "Tênis" },
+        { id: "chuva", esqEmoji: "🌧️", esqTexto: "Chuva", dirEmoji: "☂️", dirTexto: "Guarda-chuva" },
+        { id: "noite", esqEmoji: "🌙", esqTexto: "Lua", dirEmoji: "🛏️", dirTexto: "Cama" },
+        { id: "passaro", esqEmoji: "🐦", esqTexto: "Passarinho", dirEmoji: "🪹", dirTexto: "Ninho" },
+        { id: "trem", esqEmoji: "🚂", esqTexto: "Trem", dirEmoji: "🛤️", dirTexto: "Trilho" }
+      ];
+
+      var modo = "sombras";
+      var selEsq = null;
+      var selDir = null;
+      var encontrados = 0;
+      var totalRodada = 3;
+
+      var colEsq = document.getElementById("col-esq");
+      var colDir = document.getElementById("col-dir");
+      var statusEl = document.getElementById("status-pares");
+      var retornoEl = document.getElementById("retorno-pares");
+      var btnSombras = document.getElementById("modo-sombras");
+      var btnVila = document.getElementById("modo-vila");
+
+      function embaralhar(arr) {
+        var copia = arr.slice();
+        for (var i = copia.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copia[i];
+          copia[i] = copia[j];
+          copia[j] = tmp;
+        }
+        return copia;
+      }
+
+      function atualizarStatus() {
+        statusEl.textContent = encontrados + " de " + totalRodada + " encontrados";
+        if (encontrados === totalRodada) {
+          retornoEl.classList.add("visivel");
+          if (window.SomCalmo) window.SomCalmo.sinoSuave();
+        } else {
+          retornoEl.classList.remove("visivel");
+        }
+      }
+
+      function criarBotao(item, lado) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "par-card";
+        b.setAttribute("data-id", item.id);
+        b.setAttribute("data-lado", lado);
+
+        var spanEmoji = document.createElement("span");
+        spanEmoji.className = "par-emoji" + (modo === "sombras" && lado === "dir" ? " par-sombra" : "");
+        spanEmoji.textContent = lado === "esq"
+          ? (modo === "sombras" ? item.emoji : item.esqEmoji)
+          : (modo === "sombras" ? item.emoji : item.dirEmoji);
+
+        var spanTexto = document.createElement("span");
+        spanTexto.textContent = lado === "esq"
+          ? (modo === "sombras" ? item.nome : item.esqTexto)
+          : (modo === "sombras" ? "Sombra" : item.dirTexto);
+
+        b.appendChild(spanEmoji);
+        b.appendChild(spanTexto);
+
+        b.addEventListener("click", function () {
+          if (b.disabled) return;
+          if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+
+          if (lado === "esq") {
+            if (selEsq) selEsq.classList.remove("selecionado");
+            selEsq = b;
+            b.classList.add("selecionado");
+          } else {
+            if (selDir) selDir.classList.remove("selecionado");
+            selDir = b;
+            b.classList.add("selecionado");
+          }
+
+          if (selEsq && selDir) {
+            var a = selEsq;
+            var c = selDir;
+            selEsq = null;
+            selDir = null;
+
+            if (a.getAttribute("data-id") === c.getAttribute("data-id")) {
+              a.classList.remove("selecionado");
+              c.classList.remove("selecionado");
+              a.classList.add("combinado");
+              c.classList.add("combinado");
+              a.disabled = true;
+              c.disabled = true;
+              encontrados += 1;
+              if (window.SomCalmo && encontrados < totalRodada) {
+                window.SomCalmo.notaIndice(encontrados % 6);
+              }
+              atualizarStatus();
+            } else {
+              a.classList.remove("selecionado");
+              c.classList.remove("selecionado");
+              a.classList.add("suave-volta");
+              c.classList.add("suave-volta");
+              setTimeout(function () {
+                a.classList.remove("suave-volta");
+                c.classList.remove("suave-volta");
+              }, 380);
+            }
+          }
+        });
+        return b;
+      }
+
+      function novaRodada() {
+        selEsq = null;
+        selDir = null;
+        encontrados = 0;
+        totalRodada = modo === "sombras" ? 3 : 4;
+
+        btnSombras.setAttribute("aria-pressed", modo === "sombras" ? "true" : "false");
+        btnVila.setAttribute("aria-pressed", modo === "vila" ? "true" : "false");
+
+        var base = modo === "sombras" ? BANCO_SOMBRAS : BANCO_VILA;
+        var escolhidos = embaralhar(base).slice(0, totalRodada);
+        var ordemEsq = embaralhar(escolhidos);
+        var ordemDir = embaralhar(escolhidos);
+
+        colEsq.innerHTML = "";
+        colDir.innerHTML = "";
+
+        ordemEsq.forEach(function (item) {
+          colEsq.appendChild(criarBotao(item, "esq"));
+        });
+        ordemDir.forEach(function (item) {
+          colDir.appendChild(criarBotao(item, "dir"));
+        });
+
+        atualizarStatus();
+      }
+
+      btnSombras.addEventListener("click", function () {
+        modo = "sombras";
+        if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+        novaRodada();
+      });
+
+      btnVila.addEventListener("click", function () {
+        modo = "vila";
+        if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+        novaRodada();
+      });
+
+      document.getElementById("btn-nova-rodada").addEventListener("click", function () {
+        if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+        novaRodada();
+      });
+
+      document.getElementById("btn-imprimir").addEventListener("click", function () {
+        window.print();
+      });
+
+      novaRodada();
+    })();
+  </script>
+</body>
+</html>

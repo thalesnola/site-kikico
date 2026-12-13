@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Traços e Letras Calmas · Mini Mundo do Kikico</title>
+  <meta name="description" content="Pré-traçado para 1 a 3 anos e letras bastão A–Z para 3 a 5 anos, com folha A4 limpa para imprimir.">
+  <meta name="theme-color" content="#FFF6EC">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://kikico.com.br/brincar/tracar/">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../estilo.css">
+  <link rel="stylesheet" href="../brincar.css">
+  <style>
+    .tracar-controles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .modo-grupo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .seletor-itens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .item-btn {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(43, 29, 18, 0.16);
+      background: #FFFDF9;
+      color: var(--texto-forte);
+      font-family: var(--titulo);
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: background 0.2s var(--lento), transform 0.16s var(--lento);
+    }
+    .item-btn:hover {
+      background: var(--claro);
+    }
+    .item-btn[aria-pressed="true"] {
+      background: var(--botao);
+      color: #fff;
+      border-color: var(--botao);
+    }
+    .ancora-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background: #FFFDF9;
+      border: 1.5px solid rgba(43, 29, 18, 0.1);
+      margin-bottom: 16px;
+    }
+    .ancora-texto {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--titulo);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--texto-forte);
+    }
+    .ancora-emoji {
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .cores-giz {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cor-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3px solid #FFFDF9;
+      box-shadow: 0 0 0 1.5px rgba(43, 29, 18, 0.2);
+      cursor: pointer;
+    }
+    .cor-btn[aria-pressed="true"] {
+      box-shadow: 0 0 0 3px var(--texto-forte);
+      transform: scale(1.08);
+    }
+    .lousa-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 290px;
+      background: #FAF6EE;
+      border-radius: 24px;
+      border: 2px solid rgba(43, 29, 18, 0.14);
+      overflow: hidden;
+      touch-action: none;
+    }
+    .lousa-guia {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #lousa {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .tracar-rodape-acoes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .folha-impressao-cabeca {
+      display: none;
+    }
+    @media (max-width: 640px) {
+      .lousa-wrap {
+        aspect-ratio: 4 / 3;
+        min-height: 250px;
+      }
+    }
+    @media print {
+      .nao-imprime {
+        display: none !important;
+      }
+      body, .brincar-main, .caixa-papel, .lousa-wrap {
+        background: #fff !important;
+        box-shadow: none !important;
+        border-color: #ccc !important;
+      }
+      .folha-impressao-cabeca {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+        border-bottom: 1.5px solid #bbb;
+        font-family: var(--titulo);
+        font-size: 1rem;
+        color: #222;
+      }
+      .lousa-wrap {
+        min-height: 460px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="brincar-topo nao-imprime">
+    <a class="marca" href="../index.html">
+      <img src="../../assets/avatar.webp" width="38" height="38" alt="">
+      <span>← Brincar</span>
+    </a>
+    <div class="brincar-acoes-pais">
+      <button type="button" class="pill-suave" id="btn-som" aria-pressed="false">Som suave ligado</button>
+      <button type="button" class="pill-suave" id="btn-calmo" aria-pressed="false">Modo calmo</button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="brincar-main">
+    <section class="brincar-cabeca nao-imprime">
+      <span class="tag-idade">1 a 5 anos · Coordenação motora sem pressa</span>
+      <h1>Traços e Letras Calmas</h1>
+      <p>Passe o dedo, a caneta ou o mouse seguindo os pontinhos no seu tempo — sem pontuação e sem aviso de erro.</p>
+    </section>
+
+    <section class="caixa-papel">
+      <div class="folha-impressao-cabeca">
+        <span><strong>Mini Mundo do Kikico</strong> · Folha de Traçado</span>
+        <span>Nome: _______________________ &nbsp;&nbsp; Data: ____/____/____</span>
+      </div>
+
+      <div class="tracar-controles nao-imprime">
+        <div class="modo-grupo" role="group" aria-label="Escolha a faixa etária">
+          <button type="button" class="pill-suave" id="modo-pre" aria-pressed="true">1 a 3 anos · Pré-traçado</button>
+          <button type="button" class="pill-suave" id="modo-letras" aria-pressed="false">3 a 5 anos · Letras A–Z</button>
+        </div>
+
+        <div class="cores-giz" role="group" aria-label="Cor do giz">
+          <button type="button" class="cor-btn" data-cor="#D96B27" style="background:#D96B27" aria-label="Giz laranja" aria-pressed="true"></button>
+          <button type="button" class="cor-btn" data-cor="#3B6E8C" style="background:#3B6E8C" aria-label="Giz azul" aria-pressed="false"></button>
+          <button type="button" class="cor-btn" data-cor="#4D7C5B" style="background:#4D7C5B" aria-label="Giz verde" aria-pressed="false"></button>
+          <button type="button" class="cor-btn" data-cor="#4A3525" style="background:#4A3525" aria-label="Giz marrom" aria-pressed="false"></button>
+        </div>
+      </div>
+
+      <div class="seletor-itens nao-imprime" id="seletor-itens" aria-label="Escolha o traço ou letra"></div>
+
+      <div class="ancora-card">
+        <div class="ancora-texto">
+          <span class="ancora-emoji" id="ancora-emoji">〰️</span>
+          <span id="ancora-titulo">Onda do mar</span>
+        </div>
+        <span class="tag-idade" id="ancora-faixa">1 a 3 anos · Pré-traçado</span>
+      </div>
+
+      <div class="lousa-wrap">
+        <svg class="lousa-guia" id="lousa-guia" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+        <canvas id="lousa" aria-label="Área para desenhar o traço"></canvas>
+      </div>
+
+      <div class="tracar-rodape-acoes nao-imprime">
+        <div class="modo-grupo">
+          <button type="button" class="botao-grande secundario" id="btn-limpar">Limpar folha</button>
+          <button type="button" class="botao-grande" id="btn-proximo">Próximo →</button>
+        </div>
+        <button type="button" class="pill-suave" id="btn-imprimir" title="Para mães, pais e escolas">🖨️ Imprimir folha A4</button>
+      </div>
+    </section>
+
+    <aside class="aviso-pais nao-imprime">
+      <strong>Dica para o adulto:</strong> na faixa de 1 a 3 anos, comecem pelos caminhos grandes de pré-traçado. Se preferir usar giz de cera no papel, clique em <strong>Imprimir folha A4</strong> para gerar a versão limpa em branco e preto. Zero coleta de dados.
+    </aside>
+  </main>
+
+  <footer class="rodape-brincar nao-imprime">
+    <p><a href="../index.html">← Voltar para Brincar</a> · <a href="../../escolas/">Escolas e Famílias</a></p>
+  </footer>
+
+  <script src="../som-calmo.js?v=2"></script>
+  <script>
+    (function () {
+      var PRE_TRACOS = [
+        { id: "reta", nome: "Caminho reto", emoji: "➖", svg: '<line x1="90" y1="250" x2="710" y2="250" stroke="#9C846E" stroke-width="12" stroke-dasharray="16 18" stroke-linecap="round"/><circle cx="90" cy="250" r="14" fill="#D96B27"/>' },
+        { id: "onda", nome: "Onda mansa", emoji: "〰️", svg: '<path d="M80,260 Q180,130 280,260 T480,260 T680,260" fill="none" stroke="#9C846E" stroke-width="12" stroke-dasharray="16 18" stroke-linecap="round"/><circle cx="80" cy="260" r="14" fill="#D96B27"/>' },
+        { id: "montanha", nome: "Sobe e desce", emoji: "⛰️", svg: '<polyline points="90,340 245,150 400,340 555,150 710,340" fill="none" stroke="#9C846E" stroke-width="12" stroke-dasharray="16 18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="340" r="14" fill="#D96B27"/>' },
+        { id: "circulo", nome: "Roda do sol", emoji: "☀️", svg: '<circle cx="400" cy="250" r="150" fill="none" stroke="#9C846E" stroke-width="12" stroke-dasharray="16 18" stroke-linecap="round"/><circle cx="400" cy="100" r="14" fill="#D96B27"/>' }
+      ];
+
+      var LETRAS = [
+        ["A", "A de Abelha", "🐝"], ["B", "B de Bola", "⚽"], ["C", "C de Casa", "🏠"],
+        ["D", "D de Dado", "🎲"], ["E", "E de Elefante", "🐘"], ["F", "F de Flor", "🌼"],
+        ["G", "G de Gato", "🐱"], ["H", "H de Hipopótamo", "🦛"], ["I", "I de Ilha", "🏝️"],
+        ["J", "J de Joaninha", "🐞"], ["K", "K de Kikico", "💛"], ["L", "L de Lua", "🌙"],
+        ["M", "M de Maçã", "🍎"], ["N", "N de Nuvem", "☁️"], ["O", "O de Ovo", "🥚"],
+        ["P", "P de Pato", "🦆"], ["Q", "Q de Queijo", "🧀"], ["R", "R de Rato", "🐭"],
+        ["S", "S de Sol", "☀️"], ["T", "T de Trem", "🚂"], ["U", "U de Uva", "🍇"],
+        ["V", "V de Vaca", "🐄"], ["W", "W de Waffle", "🧇"], ["X", "X de Xícara", "☕"],
+        ["Y", "Y de Yoyo", "🪀"], ["Z", "Z de Zebra", "🦓"]
+      ];
+
+      var modo = "pre";
+      var indice = 0;
+      var corAtual = "#D96B27";
+      var desenhando = false;
+      var ultimoPonto = null;
+
+      var canvas = document.getElementById("lousa");
+      var ctx = canvas.getContext("2d");
+      var guiaSvg = document.getElementById("lousa-guia");
+      var seletorEl = document.getElementById("seletor-itens");
+      var ancoraEmoji = document.getElementById("ancora-emoji");
+      var ancoraTitulo = document.getElementById("ancora-titulo");
+      var ancoraFaixa = document.getElementById("ancora-faixa");
+      var btnPre = document.getElementById("modo-pre");
+      var btnLetras = document.getElementById("modo-letras");
+
+      function ajustarCanvas() {
+        var rect = canvas.getBoundingClientRect();
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.height = Math.max(1, Math.round(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+      }
+
+      function limparLousa() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+
+      function renderSeletor() {
+        seletorEl.innerHTML = "";
+        var lista = modo === "pre" ? PRE_TRACOS : LETRAS;
+        lista.forEach(function (item, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "item-btn";
+          b.setAttribute("aria-pressed", i === indice ? "true" : "false");
+          b.textContent = modo === "pre" ? (item.emoji + " " + item.nome) : item[0];
+          b.addEventListener("click", function () {
+            indice = i;
+            if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+            atualizarTudo();
+          });
+          seletorEl.appendChild(b);
+        });
+      }
+
+      function renderGuia() {
+        if (modo === "pre") {
+          var t = PRE_TRACOS[indice];
+          ancoraEmoji.textContent = t.emoji;
+          ancoraTitulo.textContent = t.nome;
+          ancoraFaixa.textContent = "1 a 3 anos · Pré-traçado";
+          guiaSvg.innerHTML = t.svg;
+        } else {
+          var l = LETRAS[indice];
+          ancoraEmoji.textContent = l[2];
+          ancoraTitulo.textContent = l[1];
+          ancoraFaixa.textContent = "3 a 5 anos · Letra bastão";
+          guiaSvg.innerHTML =
+            '<line x1="70" y1="370" x2="730" y2="370" stroke="#E4D6C3" stroke-width="4" stroke-dasharray="10 10"/>' +
+            '<text x="400" y="365" text-anchor="middle" font-family="Fredoka, Nunito, sans-serif" font-size="310" font-weight="700" fill="none" stroke="#9C846E" stroke-width="6" stroke-dasharray="12 12">' + l[0] + '</text>';
+        }
+      }
+
+      function atualizarTudo() {
+        btnPre.setAttribute("aria-pressed", modo === "pre" ? "true" : "false");
+        btnLetras.setAttribute("aria-pressed", modo === "letras" ? "true" : "false");
+        renderSeletor();
+        renderGuia();
+        limparLousa();
+      }
+
+      function pontoLocal(e) {
+        var rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      canvas.addEventListener("pointerdown", function (e) {
+        desenhando = true;
+        canvas.setPointerCapture(e.pointerId);
+        ultimoPonto = pontoLocal(e);
+        ctx.strokeStyle = corAtual;
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        ctx.moveTo(ultimoPonto.x, ultimoPonto.y);
+        ctx.lineTo(ultimoPonto.x + 0.1, ultimoPonto.y + 0.1);
+        ctx.stroke();
+        if (window.SomCalmo) window.SomCalmo.notaIndice(indice % 6);
+      });
+
+      canvas.addEventListener("pointermove", function (e) {
+        if (!desenhando || !ultimoPonto) return;
+        var p = pontoLocal(e);
+        ctx.strokeStyle = corAtual;
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        ctx.moveTo(ultimoPonto.x, ultimoPonto.y);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        ultimoPonto = p;
+      });
+
+      function encerrarTraco() {
+        desenhando = false;
+        ultimoPonto = null;
+      }
+      canvas.addEventListener("pointerup", encerrarTraco);
+      canvas.addEventListener("pointercancel", encerrarTraco);
+
+      btnPre.addEventListener("click", function () {
+        modo = "pre";
+        indice = 0;
+        if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+        atualizarTudo();
+      });
+
+      btnLetras.addEventListener("click", function () {
+        modo = "letras";
+        indice = 0;
+        if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+        atualizarTudo();
+      });
+
+      document.querySelectorAll(".cor-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          corAtual = btn.getAttribute("data-cor");
+          document.querySelectorAll(".cor-btn").forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+        });
+      });
+
+      document.getElementById("btn-limpar").addEventListener("click", function () {
+        limparLousa();
+        if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+      });
+
+      document.getElementById("btn-proximo").addEventListener("click", function () {
+        var total = modo === "pre" ? PRE_TRACOS.length : LETRAS.length;
+        indice = (indice + 1) % total;
+        if (window.SomCalmo) window.SomCalmo.cliqueSuave();
+        atualizarTudo();
+      });
+
+      document.getElementById("btn-imprimir").addEventListener("click", function () {
+        window.print();
+      });
+
+      window.addEventListener("resize", ajustarCanvas);
+      ajustarCanvas();
+      atualizarTudo();
+    })();
+  </script>
+</body>
+</html>
